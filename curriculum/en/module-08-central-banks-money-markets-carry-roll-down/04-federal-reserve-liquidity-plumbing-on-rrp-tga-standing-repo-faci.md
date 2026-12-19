@@ -1,11 +1,8 @@
 # Federal Reserve Liquidity Plumbing: ON RRP, TGA, Standing Repo Facility & Quantitative Tightening (QT) Reserves
 
-**Module 08:** Central Banks, Money Markets & Carry / Roll-Down  
-**Level:** Portfolio · **Estimated Time:** 20 min · **Interactive Lab:** [Bondy `GTMM`](https://bondy.aulenor.com/app/)
+> **Module 08:** Central Banks, Money Markets & Carry / Roll-Down · **Level:** Portfolio · **Est. Reading:** 20 min · **Bondy Lab:** `[GTMM]`
 
-> Model commercial bank reserve dynamics across the Federal Reserve's H.4.1 balance sheet identity, linking SOMA runoff, TGA tax swings, ON RRP sterilization, and SRF ceiling operations.
-
----
+_Model commercial bank reserve dynamics across the Federal Reserve's H.4.1 balance sheet identity, linking SOMA runoff, TGA tax swings, ON RRP sterilization, and SRF ceiling operations._
 
 Every dollar of Federal Reserve asset purchases or Quantitative Tightening (QT) runoff transmits into funding markets through the weekly H.4.1 consolidated balance sheet identity. On the asset side stand the System Open Market Account (SOMA) portfolio of Treasuries and agency MBS alongside liquidity facilities such as the Standing Repo Facility (SRF) and Discount Window. On the liability side sit physical Currency in Circulation, the Overnight Reverse Repo Facility (ON RRP), the U.S. Treasury General Account (TGA), foreign official repo pools, and commercial Bank Reserves. Because assets equal liabilities plus capital, bank reserves adjust residually whenever autonomous liabilities fluctuate.
 
@@ -31,16 +28,16 @@ Over a corporate tax month during QT, commercial bank reserves start at $3,320.0
 
 **Q:** During a one-month debt-ceiling episode, the Federal Reserve executes $45.0 billion of QT SOMA runoff while the ON RRP facility remains completely depleted at $0.0 billion throughout the period. Simultaneously, the U.S. Treasury spends down the TGA from $820.0 billion to $745.0 billion, physical currency in circulation declines by $5.0 billion, SRF usage is $0.0 billion, and all other H.4.1 factors are unchanged. What is the exact net change in commercial bank reserves?
 
-- **A.** −$45.0 billion
-- **B.** −$115.0 billion
-- **C.** +$25.0 billion
-- **D.** +$35.0 billion
+- A. −$45.0 billion
+- B. −$115.0 billion
+- C. +$25.0 billion
+- D. +$35.0 billion
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **D.** +$35.0 billion
-
-Apply the H.4.1 reserve change identity: ΔReserves = ΔSOMA + ΔSRF − ΔCurrency − ΔON_RRP − ΔTGA. Here, ΔSOMA = −$45.0B, ΔSRF = $0.0B, ΔCurrency = −$5.0B (currency returning to banks adds reserves), ΔON_RRP = $0.0B, and ΔTGA = $745.0B − $820.0B = −$75.0B (Treasury TGA spending credits commercial bank reserve accounts). Thus, ΔReserves = −$45.0B + $0.0B − (−$5.0B) − $0.0B − (−$75.0B) = −$45.0B + $5.0B + $75.0B = +$35.0 billion.
+**Answer:** D — Apply the H.4.1 reserve change identity: ΔReserves = ΔSOMA + ΔSRF − ΔCurrency − ΔON_RRP − ΔTGA. Here, ΔSOMA = −$45.0B, ΔSRF = $0.0B, ΔCurrency = −$5.0B (currency returning to banks adds reserves), ΔON_RRP = $0.0B, and ΔTGA = $745.0B − $820.0B = −$75.0B (Treasury TGA spending credits commercial bank reserve accounts). Thus, ΔReserves = −$45.0B + $0.0B − (−$5.0B) − $0.0B − (−$75.0B) = −$45.0B + $5.0B + $75.0B = +$35.0 billion.
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

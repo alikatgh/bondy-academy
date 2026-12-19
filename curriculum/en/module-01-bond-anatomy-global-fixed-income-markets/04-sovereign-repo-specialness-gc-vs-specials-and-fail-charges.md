@@ -1,11 +1,8 @@
 # Sovereign Repo Specialness, GC vs. Specials, and Fail Charges
 
-**Module 01:** Bond Anatomy & Global Fixed-Income Markets  
-**Level:** Desk Quant · **Estimated Time:** 20 min · **Interactive Lab:** [Bondy `GTMM`](https://bondy.aulenor.com/app/)
+> **Module 01:** Bond Anatomy & Global Fixed-Income Markets · **Level:** Desk Quant · **Est. Reading:** 20 min · **Bondy Lab:** `[GTMM]`
 
-> Quantifies general collateral versus issue-specific repo financing spreads, CTD and short-squeeze drivers of specialness, and the TMPG fail-charge floor governing negative repo rates.
-
----
+_Quantifies general collateral versus issue-specific repo financing spreads, CTD and short-squeeze drivers of specialness, and the TMPG fail-charge floor governing negative repo rates._
 
 In institutional sovereign repo markets, transactions bifurcate into General Collateral (GC) and Specials. A GC repo represents a cash-driven financing trade in which the cash lender accepts any security from a predefined basket of homogeneous sovereign obligations, such as US Treasuries or German Bunds, within a specified maturity bucket. Because collateral substitution is permissible within the GC basket, the GC repo rate tracks overnight unsecured and central-bank policy benchmarks closely, typically trading within a few basis points of SOFR in USD or ESTR in EUR across bilateral and cleared tri-party venues.
 
@@ -36,16 +33,16 @@ Desk Scenario: A Treasury RV desk finances $50,000,000 par of an on-the-run 10-y
 
 **Q:** A primary dealer covers a short delivery on $100,000,000 dirty settlement value of an on-the-run 10-year US Treasury via a 5-calendar-day reverse repo (Act/360, zero haircut). If Treasury GC is 4.85% and the issue trades special at 1.25%, what is the exact dollar financing give-up incurred relative to earning GC?
 
-- **A.** $49,315.07
-- **B.** $50,000.00
-- **C.** $17,361.11
-- **D.** $67,361.11
+- A. $49,315.07
+- B. $50,000.00
+- C. $17,361.11
+- D. $67,361.11
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **B.** $50,000.00
-
-The specialness spread is r_GC − r_special = 4.85% − 1.25% = 3.60% (360 bps). Over 5 calendar days on an Act/360 basis, lending $100,000,000.00 at GC yields $100,000,000 × 0.0485 × (5 / 360) = $67,361.11, whereas reversing in the special issue yields $100,000,000 × 0.0125 × (5 / 360) = $17,361.11. The net financing give-up is $100,000,000 × 0.0360 × (5 / 360) = $50,000.00 ($49,315.07 erroneously uses an Act/365 denominator).
+**Answer:** B — The specialness spread is r_GC − r_special = 4.85% − 1.25% = 3.60% (360 bps). Over 5 calendar days on an Act/360 basis, lending $100,000,000.00 at GC yields $100,000,000 × 0.0485 × (5 / 360) = $67,361.11, whereas reversing in the special issue yields $100,000,000 × 0.0125 × (5 / 360) = $17,361.11. The net financing give-up is $100,000,000 × 0.0360 × (5 / 360) = $50,000.00 ($49,315.07 erroneously uses an Act/365 denominator).
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

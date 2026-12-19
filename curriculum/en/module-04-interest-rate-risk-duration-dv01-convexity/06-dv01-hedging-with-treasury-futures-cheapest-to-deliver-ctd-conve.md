@@ -1,11 +1,8 @@
 # DV01 Hedging with Treasury Futures: Cheapest-to-Deliver (CTD), Conversion Factors & Delivery-Option Risk
 
-**Module 04:** Interest Rate Risk: Duration, DV01 & Convexity  
-**Level:** Desk Quant · **Estimated Time:** 19 min · **Interactive Lab:** [Bondy `CALC`](https://bondy.aulenor.com/app/)
+> **Module 04:** Interest Rate Risk: Duration, DV01 & Convexity · **Level:** Desk Quant · **Est. Reading:** 19 min · **Bondy Lab:** `[CALC]`
 
-> Derives Treasury futures Conversion Factor DV01 scaling, Implied Repo Rate CTD identification, and negative futures convexity triggered by CTD basket switches near the 6% standard coupon threshold.
-
----
+_Derives Treasury futures Conversion Factor DV01 scaling, Implied Repo Rate CTD identification, and negative futures convexity triggered by CTD basket switches near the 6% standard coupon threshold._
 
 CME U.S. Treasury Note and Bond futures (TU, FV, TY, TN, US, UB) allow a short position holder to deliver any eligible U.S. Treasury CUSIP within a specified remaining maturity basket during the delivery month. To put bonds with disparate coupons and maturities onto an equitable footing against the exchange's standardized 6.00% notional coupon standard, CME assigns each deliverable bond i a static Conversion Factor (CF_i): the approximate decimal clean price per $1 par at which bond i would trade on the first day of the delivery month if its semi-annual Yield-to-Maturity were 6.00%. Upon physical delivery of $100,000 par, the long pays Principal Invoice Price = Futures_Settlement · CF_i · $1,000 plus accrued interest.
 
@@ -31,16 +28,16 @@ A corporate bond desk needs to hedge $80,000,000 par ($78,400,000 market value) 
 
 **Q:** A fixed-income manager needs to hedge a long government bond portfolio with total DV01 = $42,000/bp using $100,000-notional Ultra 10-Year Treasury futures (TN). The confirmed Cheapest-to-Deliver (CTD) 10-year note has a cash DV01 of $81.90 per $100,000 face value and a Conversion Factor of CF_CTD = 0.8750. Assuming negligible net basis option delta, flat spot-to-forward repo adjustment (factor = 1.00), and yield beta β = 1.05 (the portfolio's yield shifts 1.05 bps per 1.00 bp shift in the CTD yield), how many TN futures contracts must the manager trade?
 
-- **A.** Short 471 contracts
-- **B.** Short 615 contracts
-- **C.** Short 449 contracts
-- **D.** Short 538 contracts
+- A. Short 471 contracts
+- B. Short 615 contracts
+- C. Short 449 contracts
+- D. Short 538 contracts
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **A.** Short 471 contracts
-
-Step 1: Compute the DV01 of one $100,000 TN futures contract using the CTD scaling relationship: DV01_fut = DV01_CTD / CF_CTD = $81.90 / 0.8750 = $93.6000 per bp per contract. Step 2: Apply the yield beta β = 1.05 (since each 1.00 bp shift in CTD yield moves the portfolio's yield by 1.05 bps, effective CTD-equivalent portfolio DV01 to neutralize is $42,000 · 1.05 = $44,100.00 per bp of CTD yield change). Step 3: Compute contract count: N = -($42,000 · 1.05) / $93.6000 = -$44,100.00 / $93.6000 = -471.1538 contracts, which rounds to Short 471 contracts. (Notice the common desk traps: forgetting yield beta gives -448.7 -> 449; mistakenly multiplying $81.90 · 0.8750 = $71.6625 instead of dividing gives -$44,100 / $71.6625 = -615.38 -> 615 contracts.)
+**Answer:** A — Step 1: Compute the DV01 of one $100,000 TN futures contract using the CTD scaling relationship: DV01_fut = DV01_CTD / CF_CTD = $81.90 / 0.8750 = $93.6000 per bp per contract. Step 2: Apply the yield beta β = 1.05 (since each 1.00 bp shift in CTD yield moves the portfolio's yield by 1.05 bps, effective CTD-equivalent portfolio DV01 to neutralize is $42,000 · 1.05 = $44,100.00 per bp of CTD yield change). Step 3: Compute contract count: N = -($42,000 · 1.05) / $93.6000 = -$44,100.00 / $93.6000 = -471.1538 contracts, which rounds to Short 471 contracts. (Notice the common desk traps: forgetting yield beta gives -448.7 -> 449; mistakenly multiplying $81.90 · 0.8750 = $71.6625 instead of dividing gives -$44,100 / $71.6625 = -615.38 -> 615 contracts.)
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

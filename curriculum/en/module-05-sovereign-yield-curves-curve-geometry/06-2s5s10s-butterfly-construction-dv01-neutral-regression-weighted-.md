@@ -1,11 +1,8 @@
 # 2s5s10s Butterfly Construction: DV01-Neutral, Regression-Weighted & PCA-Weighted Curvature Trades
 
-**Module 05:** Sovereign Yield Curves & Curve Geometry  
-**Level:** Portfolio · **Estimated Time:** 20 min · **Interactive Lab:** [Bondy `RISK`](https://bondy.aulenor.com/app/)
+> **Module 05:** Sovereign Yield Curves & Curve Geometry · **Level:** Portfolio · **Est. Reading:** 20 min · **Bondy Lab:** `[RISK]`
 
-> Construct institutional 2s5s10s curvature trades across 50:50 DV01-neutral, OLS beta-weighted, and Principal Component Analysis (PC1/PC2-neutral) weighting schemes to isolate pure PC3 butterfly risk.
-
----
+_Construct institutional 2s5s10s curvature trades across 50:50 DV01-neutral, OLS beta-weighted, and Principal Component Analysis (PC1/PC2-neutral) weighting schemes to isolate pure PC3 butterfly risk._
 
 A 2s5s10s butterfly combines a position in the 5-year 'belly' against opposite positions in the 2-year and 10-year 'wings'—conventionally quoted in yield space as Fly = 2·y₅ - y₂ - y₁₀, which equals the spread difference (y₅ - y₂) - (y₁₀ - y₅). Buying the belly (long 5Y cash/receiving 5Y swap, short 2Y and 10Y wings) profits when the 5-year sector richens relative to the wings, causing 2·y₅ - y₂ - y₁₀ to fall. Unlike outright duration or 2s10s steepeners, institutional butterfly trades aim to strip out macro directional and curve-slope volatility to monetize supply auctions, Fed path convexity, or carry-and-rolldown.
 
@@ -31,16 +28,16 @@ A G10 rates strategist structures a long-belly 2s5s10s US Treasury butterfly siz
 
 **Q:** A rates desk puts on a long-belly 2s5s10s swap butterfly with belly DV01 D₅ = +$100,000/bp. Empirical PCA eigenvectors for (2Y, 5Y, 10Y) yield changes are PC1 = [1.10, 1.00, 0.90] and PC2 = [-0.50, -0.05, +0.50]. What exact wing DV01s (D₂, D₁₀) make the butterfly simultaneously PC1-neutral and PC2-neutral?
 
-- **A.** D₂ = -$54,500/bp and D₁₀ = -$44,500/bp
-- **B.** D₂ = -$50,000/bp and D₁₀ = -$50,000/bp
-- **C.** D₂ = -$44,500/bp and D₁₀ = -$54,500/bp
-- **D.** D₂ = -$55,000/bp and D₁₀ = -$45,000/bp
+- A. D₂ = -$54,500/bp and D₁₀ = -$44,500/bp
+- B. D₂ = -$50,000/bp and D₁₀ = -$50,000/bp
+- C. D₂ = -$44,500/bp and D₁₀ = -$54,500/bp
+- D. D₂ = -$55,000/bp and D₁₀ = -$45,000/bp
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **A.** D₂ = -$54,500/bp and D₁₀ = -$44,500/bp
-
-PC2 neutrality gives -0.50·D₂ - 0.05·(100,000) + 0.50·D₁₀ = 0, so 0.50·(D₁₀ - D₂) = 5,000, or D₁₀ = D₂ + 10,000. Substituting into PC1 neutrality: 1.10·D₂ + 1.00·(100,000) + 0.90·(D₂ + 10,000) = 0 => 2.00·D₂ + 109,000 = 0 => D₂ = -$54,500/bp, which gives D₁₀ = -$54,500 + 10,000 = -$44,500/bp. Checking both constraints: 1.10(-54,500) + 100,000 + 0.90(-44,500) = -59,950 + 100,000 - 40,050 = 0, and -0.50(-54,500) - 5,000 + 0.50(-44,500) = 27,250 - 5,000 - 22,250 = 0.
+**Answer:** A — PC2 neutrality gives -0.50·D₂ - 0.05·(100,000) + 0.50·D₁₀ = 0, so 0.50·(D₁₀ - D₂) = 5,000, or D₁₀ = D₂ + 10,000. Substituting into PC1 neutrality: 1.10·D₂ + 1.00·(100,000) + 0.90·(D₂ + 10,000) = 0 => 2.00·D₂ + 109,000 = 0 => D₂ = -$54,500/bp, which gives D₁₀ = -$54,500 + 10,000 = -$44,500/bp. Checking both constraints: 1.10(-54,500) + 100,000 + 0.90(-44,500) = -59,950 + 100,000 - 40,050 = 0, and -0.50(-54,500) - 5,000 + 0.50(-44,500) = 27,250 - 5,000 - 22,250 = 0.
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

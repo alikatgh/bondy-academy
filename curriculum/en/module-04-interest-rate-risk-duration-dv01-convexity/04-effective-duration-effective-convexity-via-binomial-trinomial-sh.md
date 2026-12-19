@@ -1,11 +1,8 @@
 # Effective Duration & Effective Convexity via Binomial/Trinomial Short-Rate Trees (Callable/Putable Bonds)
 
-**Module 04:** Interest Rate Risk: Duration, DV01 & Convexity  
-**Level:** Desk Quant · **Estimated Time:** 20 min · **Interactive Lab:** [Bondy `RISK`](https://bondy.aulenor.com/app/)
+> **Module 04:** Interest Rate Risk: Duration, DV01 & Convexity · **Level:** Desk Quant · **Est. Reading:** 20 min · **Bondy Lab:** `[RISK]`
 
-> Constructs arbitrage-free short-rate lattices (BDT/Hull-White) to price embedded option exercise boundaries, negative convexity compression, and OAS-constant Effective Duration/Convexity.
-
----
+_Constructs arbitrage-free short-rate lattices (BDT/Hull-White) to price embedded option exercise boundaries, negative convexity compression, and OAS-constant Effective Duration/Convexity._
 
 Modified Duration and Analytical Convexity assume that a bond's promised cash flows remain invariant when interest rates shift. For bonds with embedded contingent claims—such as corporate callables (including make-whole/par-call hybrids), agency debentures, putable bonds, and agency MBS pass-throughs—rate movements dynamically alter optimal exercise decisions and expected cash-flow timing. Consequently, institutional desks replace analytical yield-based sensitivities with Effective Duration (D_eff) and Effective Convexity (C_eff), evaluated via central finite-difference perturbations of an arbitrage-free short-rate lattice while holding the Option-Adjusted Spread (OAS) constant.
 
@@ -31,16 +28,16 @@ Price a 2-year annual-pay corporate callable bond (Par = 100, Coupon C = 5.50%, 
 
 **Q:** A 2-year annual-pay investor-PUTABLE bond (Par = 100, Coupon = 4.00%, putable at Par = 100.00 at t = 1) is priced at OAS = 0 bps on a 2-period binomial short-rate tree where base rates are r_0 = 3.00%, r_{1,u} = 4.50%, and r_{1,d} = 2.50%. Using parallel nodal rate shifts of Δy = ±100 bps (0.01), what are the bond's exact base price P_0, Effective Duration D_eff, and Effective Convexity C_eff?
 
-- **A.** P_0 = 101.6813; D_eff = 1.5601 years; C_eff = +27.0149
-- **B.** P_0 = 101.6813; D_eff = 1.5601 years; C_eff = -27.0149
-- **C.** P_0 = 100.0000; D_eff = 1.9135 years; C_eff = +5.4820
-- **D.** P_0 = 101.6813; D_eff = 0.9709 years; C_eff = +13.5074
+- A. P_0 = 101.6813; D_eff = 1.5601 years; C_eff = +27.0149
+- B. P_0 = 101.6813; D_eff = 1.5601 years; C_eff = -27.0149
+- C. P_0 = 100.0000; D_eff = 1.9135 years; C_eff = +5.4820
+- D. P_0 = 101.6813; D_eff = 0.9709 years; C_eff = +13.5074
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **A.** P_0 = 101.6813; D_eff = 1.5601 years; C_eff = +27.0149
-
-Terminal t = 2 payoff is 104.00. 1) Base Tree (r_0 = 3.0%, r_{1,u} = 4.5%, r_{1,d} = 2.5%): At node u, continuation 104 / 1.045 = 99.521531 (< 100, investor exercises put at 100.00) gives V_{1,u} = 104.000000; at node d, continuation 104 / 1.025 = 101.463415 (> 100, not put) gives V_{1,d} = 105.463415. Thus P_0 = [0.5 · 104.000000 + 0.5 · 105.463415] / 1.03 = 101.681269 (101.6813). 2) Up-Shift (+100 bps: r_0 = 4.0%, r_{1,u} = 5.5%, r_{1,d} = 3.5%): Node u puts at 100 (V_{1,u} = 104.000000); node d continues at 104 / 1.035 = 100.483092 (V_{1,d} = 104.483092). Thus P_+ = [0.5 · 104.000000 + 0.5 · 104.483092] / 1.04 = 100.232256. 3) Down-Shift (-100 bps: r_0 = 2.0%, r_{1,u} = 3.5%, r_{1,d} = 1.5%): Neither node puts (V_{1,u} = 104.483092, V_{1,d} = 106.463054), giving P_- = [0.5 · 104.483092 + 0.5 · 106.463054] / 1.02 = 103.404974. 4) Sensitivities: D_eff = (103.404974 - 100.232256) / (2 · 101.681269 · 0.01) = 1.5601 years, and C_eff = (103.404974 + 100.232256 - 2 · 101.681269) / (101.681269 · 0.0001) = +27.0149, confirming strong positive convexity from the investor-owned put floor.
+**Answer:** A — Terminal t = 2 payoff is 104.00. 1) Base Tree (r_0 = 3.0%, r_{1,u} = 4.5%, r_{1,d} = 2.5%): At node u, continuation 104 / 1.045 = 99.521531 (< 100, investor exercises put at 100.00) gives V_{1,u} = 104.000000; at node d, continuation 104 / 1.025 = 101.463415 (> 100, not put) gives V_{1,d} = 105.463415. Thus P_0 = [0.5 · 104.000000 + 0.5 · 105.463415] / 1.03 = 101.681269 (101.6813). 2) Up-Shift (+100 bps: r_0 = 4.0%, r_{1,u} = 5.5%, r_{1,d} = 3.5%): Node u puts at 100 (V_{1,u} = 104.000000); node d continues at 104 / 1.035 = 100.483092 (V_{1,d} = 104.483092). Thus P_+ = [0.5 · 104.000000 + 0.5 · 104.483092] / 1.04 = 100.232256. 3) Down-Shift (-100 bps: r_0 = 2.0%, r_{1,u} = 3.5%, r_{1,d} = 1.5%): Neither node puts (V_{1,u} = 104.483092, V_{1,d} = 106.463054), giving P_- = [0.5 · 104.483092 + 0.5 · 106.463054] / 1.02 = 103.404974. 4) Sensitivities: D_eff = (103.404974 - 100.232256) / (2 · 101.681269 · 0.01) = 1.5601 years, and C_eff = (103.404974 + 100.232256 - 2 · 101.681269) / (101.681269 · 0.0001) = +27.0149, confirming strong positive convexity from the investor-owned put floor.
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

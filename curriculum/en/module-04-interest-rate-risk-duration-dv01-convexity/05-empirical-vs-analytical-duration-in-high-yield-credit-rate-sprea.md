@@ -1,11 +1,8 @@
 # Empirical vs. Analytical Duration in High-Yield Credit: Rate-Spread Correlation & Beta-Adjusted Hedging
 
-**Module 04:** Interest Rate Risk: Duration, DV01 & Convexity  
-**Level:** Portfolio · **Estimated Time:** 18 min · **Interactive Lab:** [Bondy `PORT`](https://bondy.aulenor.com/app/)
+> **Module 04:** Interest Rate Risk: Duration, DV01 & Convexity · **Level:** Portfolio · **Est. Reading:** 18 min · **Bondy Lab:** `[PORT]`
 
-> Derives total empirical interest-rate duration in speculative-grade credit under negative Treasury-spread correlation (dS/dy_T < 0) and sizes beta-adjusted Treasury hedges to avoid over-hedging.
-
----
+_Derives total empirical interest-rate duration in speculative-grade credit under negative Treasury-spread correlation (dS/dy_T < 0) and sizes beta-adjusted Treasury hedges to avoid over-hedging._
 
 Analytical Modified or Effective Duration (D_analytical) computes partial price sensitivity ∂P/∂y assuming that a corporate bond's credit spread (OAS or Z-spread) remains completely static when benchmark Treasury yields move. While this ceteris paribus assumption works reasonably well for AAA/AA sovereigns and agencies, it breaks down systematically in BB/B/CCC High-Yield (HY) corporate credit. Because speculative-grade corporate debt represents a short put option on enterprise asset value under the Merton (1974) structural credit framework, macroeconomic growth shocks simultaneously drive risk-free Treasury yields UP (via central bank tightening and real rate expansion) and credit spreads DOWN (via rising equity cushions and lower default probabilities).
 
@@ -31,16 +28,16 @@ An institutional credit portfolio holds $100,000,000 market value of single-B Hi
 
 **Q:** A $50,000,000 market-value CCC high-yield sleeve has Analytical Effective Duration D_eff = 3.80 years and Spread Duration OASD = 3.60 years. Regression over the past year shows Treasury yield volatility σ_y = 5.0 bps/day, CCC OAS volatility σ_S = 15.0 bps/day, and correlation ρ_{S,y} = -0.40. What are the sleeve's exact Empirical Duration (D_emp) and the minimum-variance Treasury hedge DV01 required?
 
-- **A.** D_emp = -0.5200 years; the desk must BUY $2,600/bp of Treasury DV01 (long Treasuries, not short)
-- **B.** D_emp = +1.4000 years; the desk must SHORT $7,000/bp of Treasury DV01
-- **C.** D_emp = -0.5200 years; the desk must SHORT $2,600/bp of Treasury DV01
-- **D.** D_emp = +2.3600 years; the desk must SHORT $11,800/bp of Treasury DV01
+- A. D_emp = -0.5200 years; the desk must BUY $2,600/bp of Treasury DV01 (long Treasuries, not short)
+- B. D_emp = +1.4000 years; the desk must SHORT $7,000/bp of Treasury DV01
+- C. D_emp = -0.5200 years; the desk must SHORT $2,600/bp of Treasury DV01
+- D. D_emp = +2.3600 years; the desk must SHORT $11,800/bp of Treasury DV01
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **A.** D_emp = -0.5200 years; the desk must BUY $2,600/bp of Treasury DV01 (long Treasuries, not short)
-
-First compute rate-spread beta: β_{S,y} = ρ_{S,y} · (σ_S / σ_y) = -0.40 · (15.0 / 5.0) = -0.40 · 3.0 = -1.2000. Next compute Empirical Duration: D_emp = D_eff + OASD · β_{S,y} = 3.80 + 3.60 · (-1.2000) = 3.80 - 4.32 = -0.5200 years. Because D_emp is negative (-0.5200 years), the sleeve's Empirical Rate DV01 is $50,000,000 · (-0.5200) · 0.0001 = -$2,600.00 per bp (meaning the CCC bonds LOSE $2,600 on average for every 1 bp drop in Treasury yields due to the expected +1.20 bp sympathetic spread widening). To neutralize -$2,600/bp of empirical rate sensitivity to zero, the desk must add +$2,600/bp of LONG Treasury DV01 rather than shorting Treasuries.
+**Answer:** A — First compute rate-spread beta: β_{S,y} = ρ_{S,y} · (σ_S / σ_y) = -0.40 · (15.0 / 5.0) = -0.40 · 3.0 = -1.2000. Next compute Empirical Duration: D_emp = D_eff + OASD · β_{S,y} = 3.80 + 3.60 · (-1.2000) = 3.80 - 4.32 = -0.5200 years. Because D_emp is negative (-0.5200 years), the sleeve's Empirical Rate DV01 is $50,000,000 · (-0.5200) · 0.0001 = -$2,600.00 per bp (meaning the CCC bonds LOSE $2,600 on average for every 1 bp drop in Treasury yields due to the expected +1.20 bp sympathetic spread widening). To neutralize -$2,600/bp of empirical rate sensitivity to zero, the desk must add +$2,600/bp of LONG Treasury DV01 rather than shorting Treasuries.
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

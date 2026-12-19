@@ -1,11 +1,8 @@
 # Odd First and Last Stub Coupon Math (Short/Long Front & Back Stubs, ICMA vs US Treasury)
 
-**Module 02:** Day-Count Conventions & Accrued Interest  
-**Level:** Desk Quant · **Estimated Time:** 22 min · **Interactive Lab:** [Bondy `YAS`](https://bondy.aulenor.com/app/)
+> **Module 02:** Day-Count Conventions & Accrued Interest · **Level:** Desk Quant · **Est. Reading:** 22 min · **Bondy Lab:** `[YAS]`
 
-> Derives exact quasi-coupon notional period decomposition for short and long front/back stubs under ICMA Rule 251 and US Treasury 31 CFR 356, preventing common reference-period direction errors.
-
----
+_Derives exact quasi-coupon notional period decomposition for short and long front/back stubs under ICMA Rule 251 and US Treasury 31 CFR 356, preventing common reference-period direction errors._
 
 Syndicated sovereign and corporate bond offerings rarely settle exactly one regular coupon interval prior to their desired semi-annual or annual payment cycle. When an issuer launches a deal on 15 July but targets an anchor coupon schedule of 15 March and 15 September, the initial interval from the Dated Date (interest accrual commencement date) to the First Coupon Date forms an odd front stub: a Short First Coupon if shorter than one regular period (15 July to 15 September), or a Long First Coupon if extended across a skipped payment date (15 July to the following 15 March).
 
@@ -36,16 +33,16 @@ Desk Scenario: A newly issued semi-annual (f = 2) USD bond with a 4.500% annual 
 
 **Q:** A newly issued semi-annual (f = 2) sovereign bond with a 5.000% annual coupon ($20,000,000 par, Act/Act ICMA) has Dated Date 15 May 2026 and a Short First Coupon Date of 15 August 2026, followed by regular coupons every 15 February and 15 August. What exact cash coupon is paid on 15 August 2026?
 
-- **A.** $250,000.00
-- **B.** $254,143.65
-- **C.** $252,054.79
-- **D.** $255,555.56
+- A. $250,000.00
+- B. $254,143.65
+- C. $252,054.79
+- D. $255,555.56
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **B.** $254,143.65
-
-For a Short Front Stub under Act/Act ICMA (and US Treasury rules), step backward 6 months from First Coupon Date 15 August 2026 to establish quasi-coupon start date Q_0 = 15 February 2026. Because 2026 is not a leap year (28 days in February), the notional reference period Act(15 Feb 2026, 15 Aug 2026) contains 13 + 31 + 30 + 31 + 30 + 31 + 15 = 181 days. Actual stub days Act(15 May 2026, 15 Aug 2026) equal 16 + 30 + 31 + 15 = 92 days. With a regular semi-annual coupon of $20,000,000 × 0.025 = $500,000.00, the short first coupon is $500,000.00 × (92 / 181) = $254,143.65 ($250,000.00 results from erroneously stepping forward into the 184-day Aug-Feb period).
+**Answer:** B — For a Short Front Stub under Act/Act ICMA (and US Treasury rules), step backward 6 months from First Coupon Date 15 August 2026 to establish quasi-coupon start date Q_0 = 15 February 2026. Because 2026 is not a leap year (28 days in February), the notional reference period Act(15 Feb 2026, 15 Aug 2026) contains 13 + 31 + 30 + 31 + 30 + 31 + 15 = 181 days. Actual stub days Act(15 May 2026, 15 Aug 2026) equal 16 + 30 + 31 + 15 = 92 days. With a regular semi-annual coupon of $20,000,000 × 0.025 = $500,000.00, the short first coupon is $500,000.00 × (92 / 181) = $254,143.65 ($250,000.00 results from erroneously stepping forward into the 184-day Aug-Feb period).
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

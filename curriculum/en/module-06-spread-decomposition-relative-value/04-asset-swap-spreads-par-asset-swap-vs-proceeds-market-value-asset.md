@@ -1,11 +1,8 @@
 # Asset Swap Spreads: Par Asset Swap vs. Proceeds (Market-Value) Asset Swap Mechanics & Credit Risk
 
-**Module 06:** Spread Decomposition & Relative Value  
-**Level:** Core Math · **Estimated Time:** 18 min · **Interactive Lab:** [Bondy `YAS`](https://bondy.aulenor.com/app/)
+> **Module 06:** Spread Decomposition & Relative Value · **Level:** Core Math · **Est. Reading:** 18 min · **Bondy Lab:** `[YAS]`
 
-> Deconstruct Par-Par versus Proceeds (Market-Value) asset swap cash flows, prove the exact (100 / P_dirty) spread scaling distortion, and evaluate survival-unlinked swap MTM risk upon credit default.
-
----
+_Deconstruct Par-Par versus Proceeds (Market-Value) asset swap cash flows, prove the exact (100 / P_dirty) spread scaling distortion, and evaluate survival-unlinked swap MTM risk upon credit default._
 
 An asset swap (ASW) packages a fixed-rate cash bond with a plain-vanilla interest rate swap to transform fixed coupon cash flows into a synthetic floating-rate note paying a spread over an overnight benchmark (SOFR, ESTR, or SONIA). Unlike a Credit Default Swap, a standard asset swap is non-contingent: the interest rate swap does not terminate automatically if the underlying bond issuer defaults. Consequently, the asset swap buyer eliminates benchmark interest-rate duration up to default while retaining full exposure to bond principal loss plus any residual mark-to-market value on the surviving swap tear-up.
 
@@ -31,16 +28,16 @@ A credit-rates desk evaluates a seasoned $100,000,000 par corporate bond on a co
 
 **Q:** A high-coupon sovereign bond trades on a coupon date at a premium dirty price P_dirty = 120.00. Discounted on the risk-free OIS curve, its cash flows have present value P_swap = 126.00, and the matching swap floating-leg annuity is A_float = 5.0000. What are the Par Asset Swap spread (s_par) and the Proceeds (Market-Value) Asset Swap spread (s_mkt)?
 
-- **A.** s_par = +100.00 bps and s_mkt = +120.00 bps
-- **B.** s_par = +120.00 bps and s_mkt = +144.00 bps
-- **C.** s_par = +120.00 bps and s_mkt = +120.00 bps
-- **D.** s_par = +120.00 bps and s_mkt = +100.00 bps
+- A. s_par = +100.00 bps and s_mkt = +120.00 bps
+- B. s_par = +120.00 bps and s_mkt = +144.00 bps
+- C. s_par = +120.00 bps and s_mkt = +120.00 bps
+- D. s_par = +120.00 bps and s_mkt = +100.00 bps
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **D.** s_par = +120.00 bps and s_mkt = +100.00 bps
-
-The present-value credit discount is P_swap - P_dirty = 126.00 - 120.00 = 6.00 points. For the Par Asset Swap (where the dealer pays 20.00 points upfront to the investor and notional is 100), s_par = 6.00 / (100 × 5.0000) = 6.00 / 500.00 = 0.0120 = +120.00 bps. For the Proceeds Asset Swap (zero upfront exchange, floating notional equal to 120.00 market value), s_mkt = 6.00 / (120.00 × 5.0000) = 6.00 / 600.00 = 0.0100 = +100.00 bps, confirming s_mkt = (100 / 120.00) × 120.00 bps = +100.00 bps.
+**Answer:** D — The present-value credit discount is P_swap - P_dirty = 126.00 - 120.00 = 6.00 points. For the Par Asset Swap (where the dealer pays 20.00 points upfront to the investor and notional is 100), s_par = 6.00 / (100 × 5.0000) = 6.00 / 500.00 = 0.0120 = +120.00 bps. For the Proceeds Asset Swap (zero upfront exchange, floating notional equal to 120.00 market value), s_mkt = 6.00 / (120.00 × 5.0000) = 6.00 / 600.00 = 0.0100 = +100.00 bps, confirming s_mkt = (100 / 120.00) × 120.00 bps = +100.00 bps.
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

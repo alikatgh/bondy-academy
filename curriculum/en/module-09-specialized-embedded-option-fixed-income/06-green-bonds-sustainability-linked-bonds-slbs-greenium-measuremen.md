@@ -1,11 +1,8 @@
 # Green Bonds & Sustainability-Linked Bonds (SLBs): Greenium Measurement, KPI Step-Up Coupons & Option Valuation
 
-**Module 09:** Specialized & Embedded-Option Fixed Income  
-**Level:** Desk Quant · **Estimated Time:** 17 min · **Interactive Lab:** [Bondy `YAS`](https://bondy.aulenor.com/app/)
+> **Module 09:** Specialized & Embedded-Option Fixed Income · **Level:** Desk Quant · **Est. Reading:** 17 min · **Bondy Lab:** `[YAS]`
 
-> Distinguishes Use-of-Proceeds Green Bonds from general-corporate-purpose SLBs, isolating pure market greenium via twin-bond curves and pricing contingent KPI coupon step-ups as credit-risky digital options.
-
----
+_Distinguishes Use-of-Proceeds Green Bonds from general-corporate-purpose SLBs, isolating pure market greenium via twin-bond curves and pricing contingent KPI coupon step-ups as credit-risky digital options._
 
 Institutional ESG fixed-income issuance bifurcates structurally into Use-of-Proceeds (UoP) instruments—Green, Social, and Sustainability Bonds governed by ICMA Green Bond Principles—and general-corporate-purpose Sustainability-Linked Bonds (SLBs). Standard UoP Green Bonds ring-fence raised capital for eligible environmental capex (such as grid decarbonization or renewable generation) with annual impact reporting, yet rank pari passu with the issuer's conventional senior unsecured debt and carry zero financial penalty upon green default. Consequently, any yield discount at which a Green Bond trades inside an identical conventional bond—termed the 'greenium'—reflects structural demand imbalances from dedicated Article 8/9 mandates rather than differential credit recovery.
 
@@ -34,16 +31,16 @@ Step 3 (Fair Running Yield Reduction vs. True Greenium): Dividing V_opt by the 7
 
 **Q:** A $1,000,000,000 5-year annual-pay corporate SLB features a single KPI observation at Year 3 that triggers a +50 bps coupon step-up for Years 4 and 5 if the target is missed. Credit-risky discount factors are DF_4 = 0.8420 and DF_5 = 0.8080, the 5-year risky annuity is 4.4000, and the risk-neutral probability of missing the SPT is 60%. What are the exact upfront dollar option value across the entire issue and the fair running spread discount relative to an identical conventional bond?
 
-- **A.** $4,950,000 option value and 11.25 bps running spread discount
-- **B.** $4,950,000 option value and 30.00 bps running spread discount
-- **C.** $8,250,000 option value and 18.75 bps running spread discount
-- **D.** $3,300,000 option value and 7.50 bps running spread discount
+- A. $4,950,000 option value and 11.25 bps running spread discount
+- B. $4,950,000 option value and 30.00 bps running spread discount
+- C. $8,250,000 option value and 18.75 bps running spread discount
+- D. $3,300,000 option value and 7.50 bps running spread discount
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **A.** $4,950,000 option value and 11.25 bps running spread discount
-
-Post-observation risky annuity for Years 4 and 5 = 0.8420 + 0.8080 = 1.6500. If triggered, the +50 bps (0.50 per $100 par) step-up is worth 0.50 × 1.6500 = 0.8250 points of par ($8,250,000). Multiplying by the 60% risk-neutral breach probability yields V_opt = 0.60 × 0.8250 = 0.4950 points of par, or 0.00495 × $1,000,000,000 = $4,950,000. Dividing 0.4950 points by the 5-year risky annuity of 4.4000 gives 0.4950 ÷ 4.4000 = 0.1125% = 11.25 bps of fair running spread compression.
+**Answer:** A — Post-observation risky annuity for Years 4 and 5 = 0.8420 + 0.8080 = 1.6500. If triggered, the +50 bps (0.50 per $100 par) step-up is worth 0.50 × 1.6500 = 0.8250 points of par ($8,250,000). Multiplying by the 60% risk-neutral breach probability yields V_opt = 0.60 × 0.8250 = 0.4950 points of par, or 0.00495 × $1,000,000,000 = $4,950,000. Dividing 0.4950 points by the 5-year risky annuity of 4.4000 gives 0.4950 ÷ 4.4000 = 0.1125% = 11.25 bps of fair running spread compression.
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

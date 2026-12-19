@@ -1,11 +1,8 @@
 # Perpetuals & AT1 CoCos: Yield-to-First-Call (YTC), Reset Spreads & Extension Risk Pricing
 
-**Module 03:** Bond Pricing & Yield Measures (YTM, YTC, YTW)  
-**Level:** Desk Quant · **Estimated Time:** 20 min · **Interactive Lab:** [Bondy `YAS`](https://bondy.aulenor.com/app/)
+> **Module 03:** Bond Pricing & Yield Measures (YTM, YTC, YTW) · **Level:** Desk Quant · **Est. Reading:** 20 min · **Bondy Lab:** `[YAS]`
 
-> Models Basel III Additional Tier 1 (AT1) contingent convertibles across Yield-to-Call, mid-swap reset spreads, non-economic extension risk, and CET1 write-down optionality.
-
----
+_Models Basel III Additional Tier 1 (AT1) contingent convertibles across Yield-to-Call, mid-swap reset spreads, non-economic extension risk, and CET1 write-down optionality._
 
 Additional Tier 1 (AT1) Contingent Convertible (CoCo) bonds—created post-GFC under Basel III and CRD IV/CRR—sit immediately above Common Equity Tier 1 (CET1) in a bank's loss-absorbing capital stack. Structurally, AT1s are perpetual undated instruments with no fixed maturity, carrying fully discretionary, non-cumulative coupons that regulators or management can cancel without triggering an event of default (subject to Maximum Distributable Amount, or MDA, restrictions). Moreover, if the issuer's CET1 ratio breaches a contractual trigger (typically 5.125% or 7.00% of risk-weighted assets) or regulators declare Point of Non-Viability (PONV), principal undergoes either permanent/temporary write-down or mandatory equity conversion.
 
@@ -31,16 +28,16 @@ A European G-SIB bank AT1 has €100 par, annual coupon m = 1, initial fixed cou
 
 **Q:** An annual-pay AT1 CoCo (Par = 100) has exactly 1 year remaining to its First Call Date, pays a 5.00% initial coupon, and resets to the 5Y Swap rate + 300 bps if not called. Assuming constant forward 5Y Swap rates of 3.00% across all future reset cycles and a current dirty price of 90.00, what are its exact Yield-to-First-Call (YTC) and Yield-to-Perpetuity (YTP)?
 
-- **A.** YTC = 16.6667%; YTP = 6.5979%
-- **B.** YTC = 16.6667%; YTP = 6.6667%
-- **C.** YTC = 15.0000%; YTP = 6.5979%
-- **D.** YTC = 16.6667%; YTP = 5.5556%
+- A. YTC = 16.6667%; YTP = 6.5979%
+- B. YTC = 16.6667%; YTP = 6.6667%
+- C. YTC = 15.0000%; YTP = 6.5979%
+- D. YTC = 16.6667%; YTP = 5.5556%
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **A.** YTC = 16.6667%; YTP = 6.5979%
-
-1) For Yield-to-First-Call (1 year to par redemption at 100): 90.00 = (5.00 + 100.00) / (1 + y_c) = 105.00 / (1 + y_c), so 1 + y_c = 105 / 90 = 7 / 6 = 1.16666667, giving YTC = 16.6667%. 2) For Yield-to-Perpetuity (YTP): the investor receives 5.00 at t = 1, after which the coupon resets to 3.00% + 3.00% = 6.00% (6.00 per year) starting at t = 2 in perpetuity. At t = 1 ex-coupon, that reset perpetuity has present value 6.00 / y_p. Discounting back to t = 0 gives 90.00 = (5.00 + 6.00 / y_p) / (1 + y_p). Multiplying through by y_p(1 + y_p) produces 90·y_p² + 85·y_p - 6 = 0. Applying the quadratic formula gives y_p = [-85 + sqrt(85² - 4 · 90 · (-6))] / 180 = [-85 + sqrt(9385)] / 180 = [-85 + 96.87620967] / 180 = 11.87620967 / 180 = 0.06597894 (6.5979%).
+**Answer:** A — 1) For Yield-to-First-Call (1 year to par redemption at 100): 90.00 = (5.00 + 100.00) / (1 + y_c) = 105.00 / (1 + y_c), so 1 + y_c = 105 / 90 = 7 / 6 = 1.16666667, giving YTC = 16.6667%. 2) For Yield-to-Perpetuity (YTP): the investor receives 5.00 at t = 1, after which the coupon resets to 3.00% + 3.00% = 6.00% (6.00 per year) starting at t = 2 in perpetuity. At t = 1 ex-coupon, that reset perpetuity has present value 6.00 / y_p. Discounting back to t = 0 gives 90.00 = (5.00 + 6.00 / y_p) / (1 + y_p). Multiplying through by y_p(1 + y_p) produces 90·y_p² + 85·y_p - 6 = 0. Applying the quadratic formula gives y_p = [-85 + sqrt(85² - 4 · 90 · (-6))] / 180 = [-85 + sqrt(9385)] / 180 = [-85 + 96.87620967] / 180 = 11.87620967 / 180 = 0.06597894 (6.5979%).
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

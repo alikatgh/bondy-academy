@@ -1,11 +1,8 @@
 # Treasury Futures Implied Repo Rate (IRR), Net Basis & Cash-and-Carry Basis Trading
 
-**Module 05:** Sovereign Yield Curves & Curve Geometry  
-**Level:** Core Math · **Estimated Time:** 18 min · **Interactive Lab:** [Bondy `GTMM`](https://bondy.aulenor.com/app/)
+> **Module 05:** Sovereign Yield Curves & Curve Geometry · **Level:** Core Math · **Est. Reading:** 18 min · **Bondy Lab:** `[GTMM]`
 
-> Master physical Treasury futures delivery mechanics, conversion-factor invoicing, implied repo rate rankings, and Basis Net of Carry (BNOC) valuation of the embedded short delivery option.
-
----
+_Master physical Treasury futures delivery mechanics, conversion-factor invoicing, implied repo rate rankings, and Basis Net of Carry (BNOC) valuation of the embedded short delivery option._
 
 Physical Treasury futures traded on CME allow the short position to satisfy delivery using any eligible US Treasury security within a specified maturity basket. To place heterogeneous coupons on a common footing, the exchange assigns each deliverable cusip a static Conversion Factor (CF), calculated as the clean price per $1 par that the bond would command on the first day of the delivery month assuming a flat 6.00% semiannual yield curve. Upon delivery, the futures long pays the Principal Invoice Amount equal to Futures Settlement Price × CF × $1,000 plus accrued interest through the physical settlement date.
 
@@ -31,16 +28,16 @@ A basis trader evaluates the CTD 10Y Treasury note priced at P_clean = 98.5000 (
 
 **Q:** A deliverable Treasury note trades at clean price 99.25 with spot accrued interest 0.75. The Treasury futures price is 123.75, the note's conversion factor is 0.80, delivery is in 90 days (ACT/360) with no interim coupon and delivery accrued interest of 1.75, and the 90-day term repo rate is 3.40%. What are the Implied Repo Rate (IRR) and Net Basis (BNOC)?
 
-- **A.** IRR = 3.40% and Net Basis = 0.00 points
-- **B.** IRR = 3.00% and Net Basis = +0.25 points
-- **C.** IRR = 3.00% and Net Basis = +0.10 points
-- **D.** IRR = 2.60% and Net Basis = +0.15 points
+- A. IRR = 3.40% and Net Basis = 0.00 points
+- B. IRR = 3.00% and Net Basis = +0.25 points
+- C. IRR = 3.00% and Net Basis = +0.10 points
+- D. IRR = 2.60% and Net Basis = +0.15 points
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **C.** IRR = 3.00% and Net Basis = +0.10 points
-
-Dirty purchase price = 99.25 + 0.75 = 100.00. Converted futures price = 123.75 × 0.80 = 99.00, so Gross Basis = 99.25 - 99.00 = 0.25 points. Delivery invoice = 99.00 + 1.75 = 100.75, giving IRR = [(100.75 - 100.00) / 100.00] × (360 / 90) = 0.75% × 4 = 3.00%. Over 90 days, coupon accrual is 1.75 - 0.75 = 1.00 and repo financing cost is 100.00 × 0.0340 × (90 / 360) = 0.85, so Carry = 1.00 - 0.85 = 0.15 points. Net Basis = Gross Basis - Carry = 0.25 - 0.15 = +0.10 points (reflecting the embedded short delivery option value).
+**Answer:** C — Dirty purchase price = 99.25 + 0.75 = 100.00. Converted futures price = 123.75 × 0.80 = 99.00, so Gross Basis = 99.25 - 99.00 = 0.25 points. Delivery invoice = 99.00 + 1.75 = 100.75, giving IRR = [(100.75 - 100.00) / 100.00] × (360 / 90) = 0.75% × 4 = 3.00%. Over 90 days, coupon accrual is 1.75 - 0.75 = 1.00 and repo financing cost is 100.00 × 0.0340 × (90 / 360) = 0.85, so Carry = 1.00 - 0.85 = 0.15 points. Net Basis = Gross Basis - Carry = 0.25 - 0.15 = +0.10 points (reflecting the embedded short delivery option value).
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

@@ -1,11 +1,8 @@
 # Cross-Currency Basis Swaps: CIP Deviations, FX-Hedged Foreign Bond Yields & USD Funding Premia
 
-**Module 06:** Spread Decomposition & Relative Value  
-**Level:** Portfolio · **Estimated Time:** 20 min · **Interactive Lab:** [Bondy `PORT`](https://bondy.aulenor.com/app/)
+> **Module 06:** Spread Decomposition & Relative Value · **Level:** Portfolio · **Est. Reading:** 20 min · **Bondy Lab:** `[PORT]`
 
-> Analyze post-GFC Covered Interest Parity (CIP) deviations, mark-to-market cross-currency basis swap principal exchanges, and directional yield-pickup asymmetry for USD versus foreign asset allocators.
-
----
+_Analyze post-GFC Covered Interest Parity (CIP) deviations, mark-to-market cross-currency basis swap principal exchanges, and directional yield-pickup asymmetry for USD versus foreign asset allocators._
 
 Classical Covered Interest Parity (CIP) asserts that the FX forward premium F/S between two currencies should reflect strictly their risk-free money-market interest differential, preventing riskless round-trip arbitrage. Since 2008, however, regulatory balance-sheet constraints—including Basel III Leverage Ratio charges on FX swap notional, G-SIB surcharges, and segmented direct access to Federal Reserve dollar liquidity—have prevented dealer banks from warehousing unlimited synthetic FX funding. Consequently, persistent, non-zero CIP deviations exist across G10 currencies, priced explicitly via the Cross-Currency Basis (b), which measures the spread over (or below) the non-USD overnight benchmark required to swap foreign currency against flat USD SOFR.
 
@@ -31,16 +28,16 @@ A US real-money portfolio allocates $108,000,000 for d = 360 days (ACT/360 = 1.0
 
 **Q:** A Tokyo life insurer holds JPY cash and evaluates buying a 5-year US Treasury yielding 4.35% fully FX-hedged back into JPY via a 5-year cross-currency asset swap package. Given 5Y USD SOFR OIS = 4.10%, 5Y JPY TONA OIS = 0.85%, 5Y JPY/USD cross-currency basis b = -45.00 bps (quoted on TONA vs. flat USD SOFR), and a domestic 5-year cash JGB yield of 0.75%, what are the synthetic JPY-hedged UST yield and its pickup versus the 5Y JGB?
 
-- **A.** 1.55% JPY-hedged yield (+80.00 bps pickup over 5Y JGB)
-- **B.** 1.10% JPY-hedged yield (+35.00 bps pickup over 5Y JGB)
-- **C.** 0.65% JPY-hedged yield (-10.00 bps pickup vs. 5Y JGB)
-- **D.** 0.40% JPY-hedged yield (-35.00 bps pickup vs. 5Y JGB)
+- A. 1.55% JPY-hedged yield (+80.00 bps pickup over 5Y JGB)
+- B. 1.10% JPY-hedged yield (+35.00 bps pickup over 5Y JGB)
+- C. 0.65% JPY-hedged yield (-10.00 bps pickup vs. 5Y JGB)
+- D. 0.40% JPY-hedged yield (-35.00 bps pickup vs. 5Y JGB)
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **C.** 0.65% JPY-hedged yield (-10.00 bps pickup vs. 5Y JGB)
-
-Because the Tokyo insurer delivers JPY and borrows USD at t = 0 to fund the UST purchase, it pays the USD funding premium embedded in the negative basis: Leg 1 swaps the 4.35% UST against 4.10% 5Y USD OIS for USD SOFR + 25.00 bps; Leg 2 swaps USD SOFR via the XCCY basis swap into JPY TONA - 45.00 bps (netting TONA - 20.00 bps); Leg 3 swaps TONA into 0.85% fixed 5Y JPY OIS, producing a synthetic JPY-hedged yield of 0.85% - 0.20% = 0.65% (equivalently, 4.35% - (4.10% - 0.85%) + (-0.45%) = 0.65%). Relative to the domestic 5Y JGB at 0.75%, the hedged UST pick-up is 0.65% - 0.75% = -0.10% (-10.00 bps).
+**Answer:** C — Because the Tokyo insurer delivers JPY and borrows USD at t = 0 to fund the UST purchase, it pays the USD funding premium embedded in the negative basis: Leg 1 swaps the 4.35% UST against 4.10% 5Y USD OIS for USD SOFR + 25.00 bps; Leg 2 swaps USD SOFR via the XCCY basis swap into JPY TONA - 45.00 bps (netting TONA - 20.00 bps); Leg 3 swaps TONA into 0.85% fixed 5Y JPY OIS, producing a synthetic JPY-hedged yield of 0.85% - 0.20% = 0.65% (equivalently, 4.35% - (4.10% - 0.85%) + (-0.45%) = 0.65%). Relative to the domestic 5Y JGB at 0.75%, the hedged UST pick-up is 0.65% - 0.75% = -0.10% (-10.00 bps).
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

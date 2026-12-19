@@ -1,11 +1,8 @@
 # ISDA Big Bang CDS Mechanics: Standard 100bp/500bp Running Coupons, Upfront Points & Accrued Rebates
 
-**Module 07:** Credit Default Swaps (CDS), Default Math & TRACE  
-**Level:** Core Math · **Estimated Time:** 18 min · **Interactive Lab:** [Bondy `CDS`](https://bondy.aulenor.com/app/)
+> **Module 07:** Credit Default Swaps (CDS), Default Math & TRACE · **Level:** Core Math · **Est. Reading:** 18 min · **Bondy Lab:** `[CDS]`
 
-> Master post-2009 ISDA Big Bang single-name CDS valuation, translating market par spreads into standard-coupon upfront points, Risky PV01 sensitivities, and full-first-coupon accrued settlement rebates.
-
----
+_Master post-2009 ISDA Big Bang single-name CDS valuation, translating market par spreads into standard-coupon upfront points, Risky PV01 sensitivities, and full-first-coupon accrued settlement rebates._
 
 Prior to the April 2009 ISDA Big Bang Protocol, single-name credit default swaps traded with bespoke running coupons set equal to each contract's prevailing par spread at inception. While that convention eliminated initial principal cash exchange, it fractured secondary-market fungibility: an investor unwinding a 145 bp contract against an offsetting 210 bp contract retained residual annuity cash-flow risk until maturity or counterparty novation. Standardized fixed running coupons—predominantly 100 bps for North American investment-grade credits and 500 bps for high-yield credits, alongside 25 bps, 100 bps, 500 bps, and 1000 bps tiers in European iTraxx conventions—transformed single-name CDS into clearinghouse-eligible instruments with uniform quarterly IMM cash flows.
 
@@ -31,16 +28,16 @@ A credit desk buys $25,000,000 notional of 5Y single-name high-yield CDS carryin
 
 **Q:** A portfolio manager buys $40,000,000 notional of 5Y investment-grade CDS (standard running coupon 100 bps) at a market spread of 65 bps and an ISDA Standard Model RPV01 of 4.6000. Settlement occurs with 36 days of accrued coupon elapsed since the last IMM date (ACT/360). What is the exact net cash settlement payment and direction?
 
-- **A.** Protection seller pays protection buyer $604,000
-- **B.** Protection seller pays protection buyer $684,000
-- **C.** Protection buyer pays protection seller $604,000
-- **D.** Protection buyer pays protection seller $644,000
+- A. Protection seller pays protection buyer $604,000
+- B. Protection seller pays protection buyer $684,000
+- C. Protection buyer pays protection seller $604,000
+- D. Protection buyer pays protection seller $644,000
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **B.** Protection seller pays protection buyer $684,000
-
-Principal Upfront = $40,000,000 × ((65 − 100) / 10,000) × 4.6000 = −$140,000 × 4.6000 = −$644,000 (because the 65 bp spread is tighter than the 100 bp running coupon, the protection seller owes the buyer $644,000 principal upfront). Accrued Rebate = $40,000,000 × 0.0100 × (36 / 360) = $40,000, which the protection seller also rebates to the buyer at settlement. Net cash paid by buyer = −$644,000 − $40,000 = −$684,000, meaning the protection seller pays the protection buyer $684,000.
+**Answer:** B — Principal Upfront = $40,000,000 × ((65 − 100) / 10,000) × 4.6000 = −$140,000 × 4.6000 = −$644,000 (because the 65 bp spread is tighter than the 100 bp running coupon, the protection seller owes the buyer $644,000 principal upfront). Accrued Rebate = $40,000,000 × 0.0100 × (36 / 360) = $40,000, which the protection seller also rebates to the buyer at settlement. Net cash paid by buyer = −$644,000 − $40,000 = −$684,000, meaning the protection seller pays the protection buyer $684,000.
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

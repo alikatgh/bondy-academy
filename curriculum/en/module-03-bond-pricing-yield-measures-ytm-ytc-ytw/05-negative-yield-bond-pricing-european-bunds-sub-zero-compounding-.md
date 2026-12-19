@@ -1,11 +1,8 @@
 # Negative-Yield Bond Pricing: European Bunds, Sub-Zero Compounding & Pull-to-Par Dynamics
 
-**Module 03:** Bond Pricing & Yield Measures (YTM, YTC, YTW)  
-**Level:** Core Math · **Estimated Time:** 16 min · **Interactive Lab:** [Bondy `CALC`](https://bondy.aulenor.com/app/)
+> **Module 03:** Bond Pricing & Yield Measures (YTM, YTC, YTW) · **Level:** Core Math · **Est. Reading:** 16 min · **Bondy Lab:** `[CALC]`
 
-> Analyzes sub-zero discount factor >1 mechanics, negative-yield pull-to-par capital erosion in German Bunds, and Macaulay-to-Modified duration expansion when y < 0.
-
----
+_Analyzes sub-zero discount factor >1 mechanics, negative-yield pull-to-par capital erosion in German Bunds, and Macaulay-to-Modified duration expansion when y < 0._
 
 Between 2014 and 2022, ECB Deposit Facility cuts below zero, Public Sector Purchase Programme (PSPP) scarcity, and regulatory HQLA collateral demand pushed trillions of euros of sovereign debt—most notably German Bunds, Swiss Confederations, and Dutch DSLs—into deeply negative nominal yield territory. Mathematically, standard discounted cash-flow algebra remains continuous across y = 0 provided y > -m: when -m < y < 0, the periodic compounding base (1 + y/m) sits strictly between 0 and 1, causing every discount factor DF(t) = (1 + y/m)^(-m·t) to exceed 1.00. Future euros are valued higher today than spot cash because physical vault storage, insurance, and central bank reserve tiers impose an explicit negative carry cost.
 
@@ -31,16 +28,16 @@ Consider a 3-year 0.00% coupon German Bund (ICMA annual compounding m = 1, Act/A
 
 **Q:** A 2-year annual-pay European sovereign bond (ICMA m = 1, Par = €100) carries a 1.00% annual coupon and trades on an exact coupon anniversary date at a YTM of y = -1.00% (-0.01). What are its exact clean price and exact Modified Duration?
 
-- **A.** Clean Price = €104.0608; Modified Duration = 1.9706 years
-- **B.** Clean Price = €104.0608; Modified Duration = 2.0104 years
-- **C.** Clean Price = €104.0710; Modified Duration = 2.0104 years
-- **D.** Clean Price = €104.0608; Modified Duration = 1.9903 years
+- A. Clean Price = €104.0608; Modified Duration = 1.9706 years
+- B. Clean Price = €104.0608; Modified Duration = 2.0104 years
+- C. Clean Price = €104.0710; Modified Duration = 2.0104 years
+- D. Clean Price = €104.0608; Modified Duration = 1.9903 years
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **B.** Clean Price = €104.0608; Modified Duration = 2.0104 years
-
-With annual compounding (m = 1) at y = -0.01, the discount base is 1 + y = 0.99. The Year-1 cash flow of €1.00 discounts to 1 / 0.99 = €1.01010101, and the Year-2 cash flow of €101.00 discounts to 101 / (0.99)² = 101 / 0.9801 = €103.05070911. Summing the two gives an exact Clean/Dirty Price P = €104.06081012 (€104.0608). Macaulay Duration is the present-value-weighted time to receipt: D_Mac = [1 · 1.01010101 + 2 · 103.05070911] / 104.06081012 = 207.11151923 / 104.06081012 = 1.99029315 years. Dividing by (1 + y) = 0.99 yields Modified Duration D_Mod = 1.99029315 / 0.99 = 2.01039712 years (2.0104 years), illustrating how negative yields push Modified Duration strictly above Macaulay Duration.
+**Answer:** B — With annual compounding (m = 1) at y = -0.01, the discount base is 1 + y = 0.99. The Year-1 cash flow of €1.00 discounts to 1 / 0.99 = €1.01010101, and the Year-2 cash flow of €101.00 discounts to 101 / (0.99)² = 101 / 0.9801 = €103.05070911. Summing the two gives an exact Clean/Dirty Price P = €104.06081012 (€104.0608). Macaulay Duration is the present-value-weighted time to receipt: D_Mac = [1 · 1.01010101 + 2 · 103.05070911] / 104.06081012 = 207.11151923 / 104.06081012 = 1.99029315 years. Dividing by (1 + y) = 0.99 yields Modified Duration D_Mod = 1.99029315 / 0.99 = 2.01039712 years (2.0104 years), illustrating how negative yields push Modified Duration strictly above Macaulay Duration.
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

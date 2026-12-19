@@ -1,11 +1,8 @@
 # Holiday Calendars, TARGET2/SIFMA Rules & Modified Following Business-Day Adjustments
 
-**Module 02:** Day-Count Conventions & Accrued Interest  
-**Level:** Core Math · **Estimated Time:** 18 min · **Interactive Lab:** [Bondy `CALC`](https://bondy.aulenor.com/app/)
+> **Module 02:** Day-Count Conventions & Accrued Interest · **Level:** Core Math · **Est. Reading:** 18 min · **Bondy Lab:** `[CALC]`
 
-> Distinguishes payment-date adjustment from accrual-period adjustment across TARGET2 and SIFMA calendars, contrasting Unadjusted Following fixed bonds against Adjusted Modified Following FRNs.
-
----
+_Distinguishes payment-date adjustment from accrual-period adjustment across TARGET2 and SIFMA calendars, contrasting Unadjusted Following fixed bonds against Adjusted Modified Following FRNs._
 
 Every cash-flow generation engine in institutional fixed income requires two orthogonal schedule specifications: a Business-Day Convention governing how non-business dates shift, and an Accrual Period Adjustment flag (Adjusted versus Unadjusted) determining whether shifted dates alter coupon day counts. A date qualifies as a good business day only when all contractually specified financial centers and payment rails are open. Cross-currency or Eurobond prospectuses frequently specify joint calendars—such as TARGET2 plus London, or New York plus London—meaning the intersection of open days applies and the union of holidays closes settlement or payment.
 
@@ -35,16 +32,16 @@ Desk Scenario: Compare coupon cash flows and settlement dates on EUR 50,000,000 
 
 **Q:** A USD $80,000,000 floating-rate note pays an annualized coupon of 4.50% on an Act/360, Adjusted Modified Following basis under the SIFMA US Government Securities calendar. The accrual period begins on Thursday, 30 April 2026 and is scheduled to roll on Sunday, 31 May 2026. What is the exact coupon payment date and dollar interest paid?
 
-- **A.** Monday, 1 June 2026; $320,000.00
-- **B.** Sunday, 31 May 2026; $310,000.00
-- **C.** Friday, 29 May 2026; $300,000.00
-- **D.** Friday, 29 May 2026; $290,000.00
+- A. Monday, 1 June 2026; $320,000.00
+- B. Sunday, 31 May 2026; $310,000.00
+- C. Friday, 29 May 2026; $300,000.00
+- D. Friday, 29 May 2026; $290,000.00
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **D.** Friday, 29 May 2026; $290,000.00
-
-Thursday, 30 April 2026 is a regular SIFMA business day. Scheduled roll date Sunday, 31 May 2026 would roll forward under Following to Monday, 1 June 2026, which crosses into a new calendar month. Modified Following therefore rolls backward to Friday, 29 May 2026 (Memorial Day in 2026 falls earlier on Monday, 25 May 2026, so 29 May is an open SIFMA business day). Under Adjusted Act/360 accrual, the actual day count from 30 April 2026 to 29 May 2026 is 29 days, producing $80,000,000 × 0.0450 × (29 / 360) = $10,000.00 × 29 = $290,000.00.
+**Answer:** D — Thursday, 30 April 2026 is a regular SIFMA business day. Scheduled roll date Sunday, 31 May 2026 would roll forward under Following to Monday, 1 June 2026, which crosses into a new calendar month. Modified Following therefore rolls backward to Friday, 29 May 2026 (Memorial Day in 2026 falls earlier on Monday, 25 May 2026, so 29 May is an open SIFMA business day). Under Adjusted Act/360 accrual, the actual day count from 30 April 2026 to 29 May 2026 is 29 days, producing $80,000,000 × 0.0450 × (29 / 360) = $10,000.00 × 29 = $290,000.00.
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

@@ -1,11 +1,8 @@
 # Z-Spread vs. Option-Adjusted Spread (OAS): Implied Volatility Sensitivity & Option Cost Decomposition
 
-**Module 06:** Spread Decomposition & Relative Value  
-**Level:** Desk Quant · **Estimated Time:** 19 min · **Interactive Lab:** [Bondy `CALC`](https://bondy.aulenor.com/app/)
+> **Module 06:** Spread Decomposition & Relative Value · **Level:** Desk Quant · **Est. Reading:** 19 min · **Bondy Lab:** `[CALC]`
 
-> Distinguish static zero-volatility Z-spreads from stochastic lattice/Monte Carlo Option-Adjusted Spreads (OAS), quantify embedded option cost in basis points, and analyze OAS vega and negative convexity.
-
----
+_Distinguish static zero-volatility Z-spreads from stochastic lattice/Monte Carlo Option-Adjusted Spreads (OAS), quantify embedded option cost in basis points, and analyze OAS vega and negative convexity._
 
 The Zero-Volatility Spread (Z-Spread) is the constant parallel shift Z added to every point on the risk-free zero-coupon benchmark curve z(tᵢ) that equates the discounted present value of a bond's promised static cash flows to its observed dirty market price. While vastly superior to a single maturity-matched benchmark I-spread or G-spread—particularly for amortizing structures, steep curves, or high-coupon bonds—the Z-Spread treats future cash flows as deterministic. Whenever a bond contains embedded contingent claims, such as an issuer call schedule, holder put option, sinking-fund delivery option, or mortgage borrower prepayment right, static discounting conflates pure credit/liquidity compensation with embedded option premium.
 
@@ -31,16 +28,16 @@ A desk prices a $100,000,000 par 2-year annual-pay corporate bond with coupon C 
 
 **Q:** A $100,000,000 par 2-year annual-pay corporate bond carries a 7.73% coupon and is callable at t = 1 at par (100.00). On an arbitrage-free binomial short-rate tree (q = 0.50 up / 0.50 down), r₀ = 3.00%, r_{1,u} = 7.00%, and r_{1,d} = 4.00%. At an OAS of +100.00 bps (1.00%), what is the exact t = 0 dollar value of the issuer's embedded call option?
 
-- **A.** $1,300,000
-- **B.** $1,250,000
-- **C.** $2,500,000
-- **D.** $1,000,000
+- A. $1,300,000
+- B. $1,250,000
+- C. $2,500,000
+- D. $1,000,000
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **B.** $1,250,000
-
-At t = 1 with OAS = 1.00%, the Up-state discount factor is 1 + 0.0700 + 0.0100 = 1.0800, giving straight continuation value 107.73 / 1.0800 = 99.75 (< 100.00 strike, so uncalled and call payoff = 0.00). The Down-state discount factor is 1 + 0.0400 + 0.0100 = 1.0500, giving straight continuation value 107.73 / 1.0500 = 102.60 (> 100.00 strike, so called at 100.00 with call payoff = 102.60 - 100.00 = 2.60 points). Discounting back to t = 0 at 1 + r₀ + OAS = 1 + 0.0300 + 0.0100 = 1.0400 yields Embedded Call Value = (0.50 × 0.00 + 0.50 × 2.60) / 1.0400 = 1.30 / 1.0400 = 1.2500 points, or exactly $1,250,000 on $100,000,000 par.
+**Answer:** B — At t = 1 with OAS = 1.00%, the Up-state discount factor is 1 + 0.0700 + 0.0100 = 1.0800, giving straight continuation value 107.73 / 1.0800 = 99.75 (< 100.00 strike, so uncalled and call payoff = 0.00). The Down-state discount factor is 1 + 0.0400 + 0.0100 = 1.0500, giving straight continuation value 107.73 / 1.0500 = 102.60 (> 100.00 strike, so called at 100.00 with call payoff = 102.60 - 100.00 = 2.60 points). Discounting back to t = 0 at 1 + r₀ + OAS = 1 + 0.0300 + 0.0100 = 1.0400 yields Embedded Call Value = (0.50 × 0.00 + 0.50 × 2.60) / 1.0400 = 1.30 / 1.0400 = 1.2500 points, or exactly $1,250,000 on $100,000,000 par.
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

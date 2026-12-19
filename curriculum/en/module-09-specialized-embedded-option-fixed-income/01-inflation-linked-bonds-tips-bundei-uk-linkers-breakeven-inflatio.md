@@ -1,42 +1,56 @@
 # Inflation-Linked Bonds (TIPS, Bundei, UK Linkers) & Breakeven Inflation
 
-**Module 09:** Specialized & Embedded-Option Fixed Income  
-**Level:** Core Math · **Estimated Time:** 8 min · **Interactive Lab:** [Bondy `SECF`](https://bondy.aulenor.com/app/)
+> **Module 09:** Specialized & Embedded-Option Fixed Income · **Level:** Core Math · **Est. Reading:** 24 min · **Bondy Lab:** `[SECF]`
 
-> Real yields, CPI index ratios, deflation floors, and 10Y breakeven inflation.
+_Real yields, CPI index ratios, deflation floors, and 10Y breakeven inflation._
 
----
+Sovereign inflation-linked bonds—commonly termed 'linkers' and led globally by US Treasury Inflation-Protected Securities (TIPS), German Bundei and Boblei, French OATi and OAT€i, and UK Index-Linked Gilts—are real-return fixed-income instruments whose principal and coupon cash flows scale contractually with an official consumer price index. Nearly all modern sovereign linkers follow the Canadian capital-indexation architecture, in which a fixed real coupon rate is paid semi-annually or annually on an inflation-adjusted principal balance rather than adjusting the coupon rate alone. In institutional secondary microstructure, linkers trade over-the-counter and across electronic dealer-to-client platforms such as Tradeweb and Bloomberg ALLQ on quoted real clean price or real yield, typically exhibiting wider bid-ask spreads and lower turnover than matched-maturity nominal benchmarks. On live macro rates, asset-swap, and pension Liability-Driven Investment (LDI) desks, linkers serve as the primary physical instrument for isolating real discount rates, extracting market-implied inflation expectations, and hedging real long-horizon benefit obligations.
 
-Treasury Inflation-Protected Securities (TIPS) quote in REAL yields. Their principal scales daily with an index ratio tied to CPI (with a 3-month lag), so both coupon cashflows and final principal grow with realized inflation — while a deflation floor guarantees at least 100% of original par at maturity.
+Exact settlement and legal indexation mechanics vary materially across G3 jurisdictions and directly govern cash-flow modeling on a global rates desk. US TIPS index to the non-seasonally adjusted US All-Urban Consumers CPI (CPI-U) on an Actual/Actual semi-annual basis using a 3-month indexation lag, interpolating linearly between first-of-month reference levels rounded to 5 decimal places, and embed a contractual par deflation floor at final maturity (if cumulative CPI declines below the issue-date base, principal redeems at 100.000, though interim coupons receive no floor). German Bundei and Eurozone sovereign linkers reference the Eurozone Harmonised Index of Consumer Prices excluding tobacco (HICP ex-tobacco) on an annual Actual/Actual basis with the same 3-month Canadian lag and maturity par floor. By contrast, UK Index-Linked Gilts reference the UK Retail Prices Index (RPI, scheduled under HM Treasury reform to align with CPIH from February 2030), carry no maturity deflation floor, and split into two settlement regimes: post-2005 issues use the 3-month Canadian lag, whereas legacy pre-2005 issues apply an 8-month RPI lag to permit exact accrued-interest determination ahead of each semi-annual dividend period.
 
-Breakeven Inflation = Nominal Treasury Yield − TIPS Real Yield. If actual realized CPI averages higher than the breakeven rate over the bond's life, TIPS outperform nominal Treasuries.
+Pricing a linker begins with daily linear interpolation of the Reference CPI for settlement calendar day t in a month containing D calendar days: Ref CPIₜ = CPI_{m−3} + [(t − 1) ÷ D] × (CPI_{m−2} − CPI_{m−3}), where CPI_{m−3} and CPI_{m−2} denote the non-seasonally adjusted price indices for the third and second months preceding settlement month m. Dividing Ref CPIₜ by the bond's issue-date base index Ref CPI₀ (both rounded to 5 decimal places) yields Index Ratioₜ, which scales both quoted real clean price P_real and real accrued interest AI_real to establish the nominal dirty settlement invoice. Comparing a linker's real semi-annual yield y_real against a matched-maturity nominal sovereign yield y_nom defines the Fisher breakeven inflation rate via (1 + y_nom ÷ 2) = (1 + y_real ÷ 2) × (1 + BEI_Fisher ÷ 2). Crucially, observed market breakeven is not pure expected inflation E[π]; rather, BEI_mkt ≈ E[π] + IRP − L_liq − V_floor, combining actuarial inflation expectations with an inflation risk premium (IRP) minus a linker illiquidity discount (L_liq) and any embedded deflation-floor option value (V_floor).
 
-Because TIPS coupons are smaller than nominal coupons, TIPS typically carry slightly longer real duration than identical-maturity nominals.
+The 2021–2022 global inflation shock and subsequent central-bank tightening cycle vividly demonstrated why breakeven inflation and real-yield duration behave as distinct risk factors. In late 2021, quantitative easing and surging post-pandemic goods inflation compressed 10-year US TIPS real yields to historic lows near −1.20%, while 10-year US breakevens climbed toward a peak of 3.02% in April 2022. When the Federal Reserve pivoted to rapid 75 bps rate hikes during 2022, 10-year TIPS real yields repriced violently upward by more than 290 bps to +1.72% by October 2022; despite headline US CPI-U peaking at 9.1% year-on-year in June 2022, real-duration losses overwhelmed positive inflation carry and drove double-digit mark-to-market drawdowns across long-dated TIPS funds. Even more extreme dislocation hit London in September–October 2022 after the UK 'Mini-Budget', when collateral calls across leveraged LDI pension Repo and swap overlays forced distressed selling of long-dated UK Linkers, driving the 2068 Index-Linked Gilt real yield from roughly −0.50% to above +1.50% within days until emergency Bank of England gilt purchases stabilized market functioning.
+
+Institutional practitioners must navigate three structural traps when trading linkers and breakevens. First, because sovereign linkers index to non-seasonally adjusted CPI or HICP, predictable spring energy and apparel upticks versus autumn dips create a sawtooth front-end carry pattern; desks apply seasonal adjustment factors (such as Bloomberg SWIL vectors) before quoting real yields or forward breakevens on maturities under 5 years. Second, under US tax law, positive annual principal accretion via the TIPS Index Ratio creates taxable 'phantom income' taxed as ordinary federal income in the year accrued even though principal cash is deferred until maturity, confining direct TIPS holdings largely to tax-exempt accounts, central banks, or asset-swap structures. Third, deflation-floor optionality creates basis wedges across seasoned versus on-the-run issues: a newly issued TIPS with Index Ratio ≈ 1.000 owns an at-the-money maturity put against cumulative deflation, whereas a seasoned issue with Index Ratio ≈ 1.300 sits deep out-of-the-money, causing on-the-run TIPS to richen by 15 to 50 bps in real yield relative to seasoned issues and zero-coupon inflation swaps (ZCIS) during deflationary credit crunches.
+
+Inside the Bondy Inflation & Breakeven Pricer, a fixed-income analyst operationalizes these mechanics through a disciplined four-stage relative-value workflow. The analyst loads the target TIPS, Bundei, or UK Linker identifier to audit historical NSA index fixings, confirm the 3-month or 8-month lag convention, and reconcile the 5-decimal Index Ratio and inflation-adjusted dirty invoice to the penny. Next, toggling the econometric seasonal-adjustment curve strips monthly NSA carry distortions from front-end real yields and isolates clean forward-forward breakeven rates against matched nominal benchmarks and ZCIS term structures. Finally, when structuring a long-linker / short-nominal breakeven trade, the analyst extracts empirical yield-beta hedge weights—typically sizing the nominal short at 0.80 to 0.95 × real DV01 rather than naive 1.00 × DV01 to reflect lower real-yield beta during risk-off flights to nominal liquidity—and stress-tests P&L across parallel real-rate and CPI shock scenarios.
 
 ## Key Institutional Formula
 
 ```text
-10Y Breakeven Inflation = Nominal 10Y UST Yield − 10Y TIPS Real Yield
+Ref CPIₜ = CPI_{m−3} + [(t − 1) ÷ D] × (CPI_{m−2} − CPI_{m−3}) | Index Ratioₜ = Ref CPIₜ ÷ Ref CPI₀ | Dirty Invoice = Par × Index Ratioₜ × (P_real + AI_real) ÷ 100 | BEI_Fisher = 2 × [(1 + y_nom ÷ 2) ÷ (1 + y_real ÷ 2) − 1]
 ```
 
 ## Worked Desk Example
 
-Nominal 10Y UST = 4.46%, 10Y TIPS Real Yield = 2.12% ⇒ 10Y Breakeven Inflation = 2.34%.
+Desk Scenario: A macro rates desk buys $50,000,000 original par of US Treasury 1.600% TIPS maturing July 15, 2033 (issue-date Ref CPI₀ = 304.00000) for settlement on October 15, 2026 (D = 31 days in October; 92 days elapsed in the 184-day coupon period from July 15, 2026 to January 15, 2027) at a real clean price of 98.400 (1.853% semi-annual real yield), hedged against a matched July 2033 nominal Treasury yielding 4.250%. 1. Reference CPI & Index Ratio: Using NSA CPI-U for July 2026 (CPI_{m−3} = 322.34000) and August 2026 (CPI_{m−2} = 322.96000), Ref CPI(Oct 15, 2026) = 322.34000 + [(15 − 1) ÷ 31] × (322.96000 − 322.34000) = 322.34000 + (14 ÷ 31) × 0.62000 = 322.34000 + 0.28000 = 322.62000; Index Ratio = 322.62000 ÷ 304.00000 = 1.06125. 2. Inflation-Adjusted Principal & Dirty Cash Invoice: Adjusted Principal = $50,000,000 × 1.06125 = $53,062,500.00; Real Accrued Interest = (1.600 ÷ 2) × (92 ÷ 184) = 0.800 × 0.500 = 0.400 points ($53,062,500 × 0.00400 = $212,250.00); Clean Invoice = $53,062,500 × 0.98400 = $52,213,500.00, yielding Total Dirty Settlement Invoice = $52,213,500.00 + $212,250.00 = $52,425,750.00. 3. Exact Fisher Breakeven vs Naive Spread: Simple yield difference = 4.250% − 1.853% = 2.397% (239.7 bps), whereas exact semi-annual Fisher BEI = 2 × [(1 + 0.04250 ÷ 2) ÷ (1 + 0.01853 ÷ 2) − 1] = 2 × [1.021250 ÷ 1.009265 − 1] = 2 × 0.011875 = 2.375% (237.5 bps), revealing a 2.2 bps compounding wedge. 4. Desk Takeaway: On $52,425,750 dirty market value with 6.32 years real modified duration ($33,133.07 real DV01), ignoring the 2.2 bps Fisher compounding wedge misstates breakeven valuation by $72,893, and the desk sizes its nominal Treasury short at 0.88 × $33,133.07 = $29,157 nominal DV01 to neutralize empirical liquidity-adjusted real-rate beta.
+
+## Did You Know?
+
+During the November 2008 post-Lehman deflation scare, newly issued 5-year and 10-year US TIPS with Index Ratios near 1.00 traded 40 to 65 bps richer (lower in real yield) than adjacent seasoned TIPS carrying Index Ratios near 1.25 purely because investors prized the new issues' at-the-money 100.000 maturity deflation put. Conversely, in the UK, HM Treasury's decision to align RPI with lower-trending CPIH starting in February 2030 without bondholder compensation stripped an estimated 80 to 100 bps of annual structural formula wedge (the arithmetic Carli versus geometric Jevons effect) from post-2030 UK Linker cash flows.
+
+## Key Takeaways
+
+- Capital-indexed linkers (US TIPS, Bundei, post-2005 UK Linkers) interpolate Reference CPI linearly across a 3-month lag to 5 decimal places, scaling both real clean price and real accrued interest by Index Ratioₜ.
+- US TIPS and Eurozone linkers protect original par principal against cumulative deflation solely at final maturity, whereas UK Index-Linked Gilts carry no maturity par floor and split between 3-month and legacy 8-month RPI lags.
+- Observed breakeven inflation combines expected inflation with an inflation risk premium minus a linker illiquidity discount and deflation-floor option value, requiring Fisher compounding rather than naive yield subtraction at elevated nominal yields.
+- Front-end linkers require non-seasonally adjusted CPI carry stripping, and institutional breakeven trades weight the nominal short leg by empirical yield beta (typically 0.80–0.95 × real DV01) rather than 1:1 par notional.
 
 ## Mastery Check
 
 **Q:** If 10Y Nominal UST yields 4.50% and 10Y TIPS yields 2.10% real, when will TIPS outperform nominal Treasuries over 10 years?
 
-- **A.** If realized CPI averages above 2.40%
-- **B.** If realized CPI averages below 2.40%
-- **C.** Only if inflation is negative
-- **D.** Always, regardless of CPI
+- A. If realized CPI averages above 2.40%
+- B. If realized CPI averages below 2.40%
+- C. Only if inflation is negative
+- D. Always, regardless of CPI
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **A.** If realized CPI averages above 2.40%
-
-Breakeven inflation is 4.50% − 2.10% = 2.40%; realized inflation above 2.40% makes TIPS outperform.
+**Answer:** A — Breakeven inflation is 4.50% − 2.10% = 2.40%; realized inflation above 2.40% makes TIPS outperform.
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

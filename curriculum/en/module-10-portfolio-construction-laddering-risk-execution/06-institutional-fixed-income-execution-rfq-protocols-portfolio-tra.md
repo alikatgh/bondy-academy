@@ -1,11 +1,8 @@
 # Institutional Fixed-Income Execution: RFQ Protocols, Portfolio Trading, Dealer Balance Sheets & TRACE TCA
 
-**Module 10:** Portfolio Construction, Laddering & Risk Execution  
-**Level:** Portfolio · **Estimated Time:** 18 min · **Interactive Lab:** [Bondy `PORT`](https://bondy.aulenor.com/app/)
+> **Module 10:** Portfolio Construction, Laddering & Risk Execution · **Level:** Portfolio · **Est. Reading:** 18 min · **Bondy Lab:** `[PORT]`
 
-> Optimizes institutional credit execution across multi-dealer RFQ, All-to-All dark pools, ETF-linked Portfolio Trading, post-Basel III dealer balance-sheet constraints, and TRACE-anchored TCA.
-
----
+_Optimizes institutional credit execution across multi-dealer RFQ, All-to-All dark pools, ETF-linked Portfolio Trading, post-Basel III dealer balance-sheet constraints, and TRACE-anchored TCA._
 
 Unlike centralized equity limit-order books, corporate credit fragmented across tens of thousands of distinct CUSIPs—where a single large issuer may have 60 outstanding bonds differing in maturity, coupon, call schedule, and seniority—trades predominantly over-the-counter via electronic Request-for-Quote (RFQ) platforms (MarketAxess, Tradeweb, Bloomberg) and bilateral dealer desks. Post-2008 Basel III leverage ratios (SLR), Risk-Weighted Asset charges, and Fundamental Review of the Trading Book (FRTB) capital rules slashed primary dealer corporate bond inventory relative to total outstanding credit market capitalization by roughly 75%–80%, transforming dealers from principal warehouses into high-velocity agency/riskless-principal conduits.
 
@@ -34,16 +31,16 @@ Step 3 (TCA Decision): Executing via PT delivers $440,750 − $316,200 = $124,55
 
 **Q:** A fixed-income trader receives a buy order for $25,000,000 par of an off-the-run 10-year BBB bond when the pre-trade CP+ arrival mid clean price is 96.400. Working the order sequentially in two multi-dealer RFQs, the desk lifts $15,000,000 par at 96.650, and—after the '$5MM+' TRACE print widens street offers—lifts the remaining $10,000,000 par 45 minutes later at 96.950. Assuming flat Treasury yields and CDX spreads intraday, what are the total dollar Implementation Shortfall and the shortfall in basis points of par?
 
-- **A.** $62,500 total shortfall (25.0 bps of par)
-- **B.** $87,500 total shortfall (35.0 bps of par)
-- **C.** $100,000 total shortfall (40.0 bps of par)
-- **D.** $92,500 total shortfall (37.0 bps of par)
+- A. $62,500 total shortfall (25.0 bps of par)
+- B. $87,500 total shortfall (35.0 bps of par)
+- C. $100,000 total shortfall (40.0 bps of par)
+- D. $92,500 total shortfall (37.0 bps of par)
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **D.** $92,500 total shortfall (37.0 bps of par)
-
-Clip 1 shortfall = $15,000,000 × (96.650 − 96.400) ÷ 100 = $15,000,000 × 0.00250 = $37,500. Clip 2 shortfall = $10,000,000 × (96.950 − 96.400) ÷ 100 = $10,000,000 × 0.00550 = $55,000. Summing both clips yields Total Implementation Shortfall = $37,500 + $55,000 = $92,500. Volume-weighted average execution price = (0.60 × 96.650) + (0.40 × 96.950) = 57.990 + 38.780 = 96.770, which exceeds the 96.400 arrival mid by 0.370 price points = 37.0 bps of par ($92,500 ÷ $25,000,000 = 0.370%).
+**Answer:** D — Clip 1 shortfall = $15,000,000 × (96.650 − 96.400) ÷ 100 = $15,000,000 × 0.00250 = $37,500. Clip 2 shortfall = $10,000,000 × (96.950 − 96.400) ÷ 100 = $10,000,000 × 0.00550 = $55,000. Summing both clips yields Total Implementation Shortfall = $37,500 + $55,000 = $92,500. Volume-weighted average execution price = (0.60 × 96.650) + (0.40 × 96.950) = 57.990 + 38.780 = 96.770, which exceeds the 96.400 arrival mid by 0.370 price points = 37.0 bps of par ($92,500 ÷ $25,000,000 = 0.370%).
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

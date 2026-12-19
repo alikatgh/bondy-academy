@@ -1,11 +1,8 @@
 # CDX & iTraxx Credit Index Roll Mechanics: Intrinsic Value, Index-to-Constituent Basis & On-the-Run Rolls
 
-**Module 07:** Credit Default Swaps (CDS), Default Math & TRACE  
-**Level:** Desk Quant · **Estimated Time:** 19 min · **Interactive Lab:** [Bondy `PORT`](https://bondy.aulenor.com/app/)
+> **Module 07:** Credit Default Swaps (CDS), Default Math & TRACE · **Level:** Desk Quant · **Est. Reading:** 19 min · **Bondy Lab:** `[PORT]`
 
-> Decompose semiannual CDX and iTraxx index roll spreads into curve maturity extension, constituent credit migration, and flow-driven index-to-constituent skew arbitrage.
-
----
+_Decompose semiannual CDX and iTraxx index roll spreads into curve maturity extension, constituent credit migration, and flow-driven index-to-constituent skew arbitrage._
 
 Every March 20 and September 20, benchmark credit indices—most notably CDX.NA.IG (125 equal-weighted North American investment-grade issuers), CDX.NA.HY (100 high-yield issuers), iTraxx Europe Main (125 European IG issuers), and iTraxx Crossover (75 European sub-IG issuers)—roll into a newly issued on-the-run (OTR) series. Within days of launch, secondary liquidity, dealer market-making inventory, and index option open interest migrate heavily out of the 4.5-year off-the-run (OFR) contract into the fresh 5.25-year OTR maturity. Passive benchmarks and macro overlay portfolios must decide whether to execute the roll to preserve liquidity or hold seasoned series to capture carry.
 
@@ -31,16 +28,16 @@ On the March 20 IMM roll date (zero accrued days), a long-risk credit fund rolls
 
 **Q:** An index arbitrage desk observes 5Y iTraxx Europe Main trading at 64.50 bps while the RPV01-weighted intrinsic spread of its 125 equal-weighted constituents is 61.50 bps. The desk enters a $200,000,000 notional skew arbitrage ($1,600,000 per single name) and unwinds after the skew converges entirely to 0.00 bps at a realized RPV01 of 4.5000 on both legs. Ignoring carry and bid-ask costs, what is the trade positioning and exact convergence P&L?
 
-- **A.** Buy index protection and sell single-name protection; +$270,000 P&L
-- **B.** Sell index protection and buy single-name protection; +$180,000 P&L
-- **C.** Sell index protection and buy single-name protection; +$270,000 P&L
-- **D.** Buy index protection and sell single-name protection; +$90,000 P&L
+- A. Buy index protection and sell single-name protection; +$270,000 P&L
+- B. Sell index protection and buy single-name protection; +$180,000 P&L
+- C. Sell index protection and buy single-name protection; +$270,000 P&L
+- D. Buy index protection and sell single-name protection; +$90,000 P&L
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **C.** Sell index protection and buy single-name protection; +$270,000 P&L
-
-Because the index spread (64.50 bps) exceeds intrinsic spread (61.50 bps) by a +3.00 bp positive skew, index protection is rich (the index is cheap in price). The arbitrage desk sells $200,000,000 of index protection to earn 64.50 bps and buys $1,600,000 of protection across each of the 125 constituents ($200,000,000 total) paying 61.50 bps. When the 3.00 bp skew collapses to 0.00 bps at RPV01 = 4.5000, convergence P&L = $200,000,000 × (3.00 / 10,000) × 4.5000 = $60,000 × 4.5000 = $270,000.
+**Answer:** C — Because the index spread (64.50 bps) exceeds intrinsic spread (61.50 bps) by a +3.00 bp positive skew, index protection is rich (the index is cheap in price). The arbitrage desk sells $200,000,000 of index protection to earn 64.50 bps and buys $1,600,000 of protection across each of the 125 constituents ($200,000,000 total) paying 61.50 bps. When the 3.00 bp skew collapses to 0.00 bps at RPV01 = 4.5000, convergence P&L = $200,000,000 × (3.00 / 10,000) × 4.5000 = $60,000 × 4.5000 = $270,000.
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

@@ -1,11 +1,8 @@
 # Bank of Japan Yield Curve Control (YCC) Legacy, JGB Market Dysfunction & Cross-Currency Yen Carry Dynamics
 
-**Module 08:** Central Banks, Money Markets & Carry / Roll-Down  
-**Level:** Portfolio · **Estimated Time:** 22 min · **Interactive Lab:** [Bondy `GC`](https://bondy.aulenor.com/app/)
+> **Module 08:** Central Banks, Money Markets & Carry / Roll-Down · **Level:** Portfolio · **Est. Reading:** 22 min · **Bondy Lab:** `[GC]`
 
-> Evaluate post-YCC JGB term-structure normalization, BoJ ownership concentration and CTD futures squeezes, FX-hedged foreign bond economics for Japanese lifers, and USDJPY cross-currency basis swaps.
-
----
+_Evaluate post-YCC JGB term-structure normalization, BoJ ownership concentration and CTD futures squeezes, FX-hedged foreign bond economics for Japanese lifers, and USDJPY cross-currency basis swaps._
 
 Eight years of Bank of Japan Yield Curve Control (YCC)—from September 2016 until its formal dismantling in March 2024 alongside the exit from negative interest rates—left an unprecedented structural footprint across Japanese Government Bonds (JGBs). Defending hard caps on 10-year JGB yields via unlimited fixed-rate purchase operations (sashine-ope) alongside scheduled Rinban buying left the BoJ holding roughly half of the entire outstanding JGB market and over 70% of specific benchmark 10-year issues. Even as the BoJ raises the uncollateralized overnight call rate (TONA) and tapers monthly JGB purchases, legacy stock effects continue to shape free-float liquidity.
 
@@ -31,16 +28,16 @@ A Japanese life insurer allocates ¥45,450,000,000 at spot S = 151.50 JPY/USD (e
 
 **Q:** A USD reserve manager executes a 90-day (ACT/360) cross-currency asset swap on $100,000,000 notional, swapping USD into JPY to purchase 3-month JGB Treasury Discount Bills yielding 0.65%. Three-month USD SOFR is 4.30%, 3-month JPY TONA is 0.70%, and the 3-month USDJPY cross-currency basis is −40 bps (−0.40% quoted on the JPY leg). Using standard linear cross-currency asset-swap decomposition, what is the synthetic USD yield and the exact 90-day excess dollar carry over a 3-month U.S. Treasury bill yielding 4.25%?
 
-- **A.** Synthetic USD yield = 3.85%; excess 90-day carry = −$100,000
-- **B.** Synthetic USD yield = 4.25%; excess 90-day carry = $0
-- **C.** Synthetic USD yield = 4.65%; excess 90-day carry = +$100,000
-- **D.** Synthetic USD yield = 4.70%; excess 90-day carry = +$112,500
+- A. Synthetic USD yield = 3.85%; excess 90-day carry = −$100,000
+- B. Synthetic USD yield = 4.25%; excess 90-day carry = $0
+- C. Synthetic USD yield = 4.65%; excess 90-day carry = +$100,000
+- D. Synthetic USD yield = 4.70%; excess 90-day carry = +$112,500
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **C.** Synthetic USD yield = 4.65%; excess 90-day carry = +$100,000
-
-Lending USD and borrowing JPY via the FX swap earns the USD–JPY rate differential minus the negative JPY basis (meaning a USD lender captures the 40 bp dollar scarcity premium): y_JGB_Synth_USD = y_JGB + (r_USD − r_JPY) − α = 0.65% + (4.30% − 0.70%) − (−0.40%) = 0.65% + 3.60% + 0.40% = 4.65% (equivalently, USD SOFR 4.30% + JGB-to-TONA spread of −0.05% + 0.40% basis pickup = 4.65%). Against a 4.25% U.S. T-bill, the +0.40% (+40 bps) pickup generates $100,000,000 × 0.0040 × (90 / 360) = +$100,000 of excess 90-day carry.
+**Answer:** C — Lending USD and borrowing JPY via the FX swap earns the USD–JPY rate differential minus the negative JPY basis (meaning a USD lender captures the 40 bp dollar scarcity premium): y_JGB_Synth_USD = y_JGB + (r_USD − r_JPY) − α = 0.65% + (4.30% − 0.70%) − (−0.40%) = 0.65% + 3.60% + 0.40% = 4.65% (equivalently, USD SOFR 4.30% + JGB-to-TONA spread of −0.05% + 0.40% basis pickup = 4.65%). Against a 4.25% U.S. T-bill, the +0.40% (+40 bps) pickup generates $100,000,000 × 0.0040 × (90 / 360) = +$100,000 of excess 90-day carry.
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

@@ -1,11 +1,8 @@
 # Multi-Horizon Liability-Driven Investing (LDI): Cashflow Matching, Duration/Convexity Immunization & Surplus Risk
 
-**Module 10:** Portfolio Construction, Laddering & Risk Execution  
-**Level:** Portfolio · **Estimated Time:** 21 min · **Interactive Lab:** [Bondy `LAD`](https://bondy.aulenor.com/app/)
+> **Module 10:** Portfolio Construction, Laddering & Risk Execution · **Level:** Portfolio · **Est. Reading:** 21 min · **Bondy Lab:** `[LAD]`
 
-> Structures pension and insurance LDI portfolios across exact cashflow dedication, Redington dollar-duration/convexity immunization, key-rate overlays, and repo/swap collateral liquidity buffers.
-
----
+_Structures pension and insurance LDI portfolios across exact cashflow dedication, Redington dollar-duration/convexity immunization, key-rate overlays, and repo/swap collateral liquidity buffers._
 
 Liability-Driven Investing (LDI) shifts institutional performance measurement from asset-only benchmark tracking error to economic Surplus Risk—the volatility of Funded Surplus (S = A − L) and Funded Ratio (A / L). For defined-benefit pension plans and life insurers, actuarial benefit obligations behave like ultra-long-duration, high-convexity, often inflation-linked bond portfolios discounted off high-grade corporate curves (under IAS 19 / ASC 715 accounting) or sovereign OIS/Treasury curves (for economic buyout valuation). Because unhedged liabilities carry modified durations of 12 to 22 years while traditional 60/40 portfolios carry effective rate durations below 4 years, unhedged interest rate rallies trigger severe balance-sheet deficits precisely when risk assets frequently falter.
 
@@ -34,16 +31,16 @@ Step 3 (Collateral Buffer Stress): Under an instantaneous +300 bps rate spike, v
 
 **Q:** An underfunded pension plan has $500,000,000 PV of liabilities with modified duration D_L = 16.00 years and $400,000,000 of total assets (80% funded). If the entire $400,000,000 asset pool is allocated across two physical Treasury STRIPS buckets—7-year STRIPS (D_1 = 7.00) and long STRIPS (D_2 = 27.00)—what exact dollar allocation to the D_2 = 27.00 STRIPS bucket achieves a 100% dollar-duration hedge (DV01_A = DV01_L)?
 
-- **A.** $180,000,000
-- **B.** $220,000,000
-- **C.** $260,000,000
-- **D.** $320,000,000
+- A. $180,000,000
+- B. $220,000,000
+- C. $260,000,000
+- D. $320,000,000
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **C.** $260,000,000
-
-Full dollar-duration immunization requires matching A × D_A = L × D_L, not percentage duration D_A = D_L. Liability dollar-years = $500,000,000 × 16.00 = $8,000,000,000 (DV01_L = $800,000/bp). Letting x represent the dollar allocation to D_2 = 27.00 STRIPS and ($400M − x) to D_1 = 7.00 STRIPS gives: 27x + 7($400,000,000 − x) = $8,000,000,000 ⇒ 20x + $2,800,000,000 = $8,000,000,000 ⇒ 20x = $5,200,000,000 ⇒ x = $260,000,000 (with $140,000,000 in 7Y STRIPS, giving effective asset duration D_A = 20.00 years). Choosing $180,000,000 erroneously matches D_A = 16.00 and leaves 20% of liability DV01 unhedged.
+**Answer:** C — Full dollar-duration immunization requires matching A × D_A = L × D_L, not percentage duration D_A = D_L. Liability dollar-years = $500,000,000 × 16.00 = $8,000,000,000 (DV01_L = $800,000/bp). Letting x represent the dollar allocation to D_2 = 27.00 STRIPS and ($400M − x) to D_1 = 7.00 STRIPS gives: 27x + 7($400,000,000 − x) = $8,000,000,000 ⇒ 20x + $2,800,000,000 = $8,000,000,000 ⇒ 20x = $5,200,000,000 ⇒ x = $260,000,000 (with $140,000,000 in 7Y STRIPS, giving effective asset duration D_A = 20.00 years). Choosing $180,000,000 erroneously matches D_A = 16.00 and leaves 20% of liability DV01 unhedged.
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

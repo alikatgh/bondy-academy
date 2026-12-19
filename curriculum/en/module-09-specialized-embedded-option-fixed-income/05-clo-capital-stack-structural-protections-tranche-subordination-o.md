@@ -1,11 +1,8 @@
 # CLO Capital Stack & Structural Protections: Tranche Subordination, OC/IC Coverage Tests & Equity Arbitrage
 
-**Module 09:** Specialized & Embedded-Option Fixed Income  
-**Level:** Core Math · **Estimated Time:** 19 min · **Interactive Lab:** [Bondy `SECF`](https://bondy.aulenor.com/app/)
+> **Module 09:** Specialized & Embedded-Option Fixed Income · **Level:** Core Math · **Est. Reading:** 19 min · **Bondy Lab:** `[SECF]`
 
-> Analyzes BSL CLO priority-of-payments waterfalls, Overcollateralization and Interest Coverage diversion mechanics, CCC/defaulted par haircuts, and levered equity arbitrage.
-
----
+_Analyzes BSL CLO priority-of-payments waterfalls, Overcollateralization and Interest Coverage diversion mechanics, CCC/defaulted par haircuts, and levered equity arbitrage._
 
 A Broadly Syndicated Loan (BSL) Collateralized Loan Obligation (CLO) finances a diversified pool of 150 to 300 senior secured first-lien corporate leveraged loans (typically rated B+/B/B−) through a bankruptcy-remote SPV issuing sequentially subordinated floating-rate tranches from AAA down to BB/B, supported by a first-loss Subordinated Note (equity) slice. Unlike mark-to-market repo vehicles, CLOs utilize non-recourse, matched-term funding devoid of forced liquidation triggers on collateral price swings. In a standard U.S. or European BSL structure, AAA notes command roughly 36% to 38% credit enhancement, absorbing principal losses only after cumulative pool defaults net of recoveries completely wipe out equity and mezzanine tranches.
 
@@ -34,16 +31,16 @@ Step 3 (Interest Diversion Cure): Diverting interest cash to pay down Class AAA 
 
 **Q:** A $400,000,000 fully ramped BSL CLO is financed with $360,000,000 of rated debt tranches at a weighted-average coupon of SOFR + 195 bps and $40,000,000 par of equity. The loan pool earns SOFR + 375 bps, 3-month SOFR is 4.25%, annual senior/subordinated deal fees equal 50 bps on the $400,000,000 collateral pool, and all OC/IC tests pass with zero defaults. What is the annualized pre-default cash-on-cash yield on equity par?
 
-- **A.** 11.70%
-- **B.** 16.20%
-- **C.** 19.20%
-- **D.** 23.70%
+- A. 11.70%
+- B. 16.20%
+- C. 19.20%
+- D. 23.70%
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **C.** 19.20%
-
-Gross collateral interest = $400,000,000 × (4.25% + 3.75%) = $400,000,000 × 8.00% = $32,000,000. Annual deal fees = $400,000,000 × 0.50% = $2,000,000. Rated liability interest = $360,000,000 × (4.25% + 1.95%) = $360,000,000 × 6.20% = $22,320,000. Residual cash distributed to equity = $32,000,000 − $2,000,000 − $22,320,000 = $7,680,000. Divided by $40,000,000 equity par, cash-on-cash yield = $7,680,000 ÷ $40,000,000 = 19.20% (equivalently: 7.50% unlevered net asset yield + 9 × 1.30% net excess spread = 19.20%).
+**Answer:** C — Gross collateral interest = $400,000,000 × (4.25% + 3.75%) = $400,000,000 × 8.00% = $32,000,000. Annual deal fees = $400,000,000 × 0.50% = $2,000,000. Rated liability interest = $360,000,000 × (4.25% + 1.95%) = $360,000,000 × 6.20% = $22,320,000. Residual cash distributed to equity = $32,000,000 − $2,000,000 − $22,320,000 = $7,680,000. Divided by $40,000,000 equity par, cash-on-cash yield = $7,680,000 ÷ $40,000,000 = 19.20% (equivalently: 7.50% unlevered net asset yield + 9 × 1.30% net excess spread = 19.20%).
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

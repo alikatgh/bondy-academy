@@ -1,11 +1,8 @@
 # Parametric & Spline Yield Curve Fitting: Nelson-Siegel-Svensson (NSS) vs. Penalized Cubic Splines
 
-**Module 05:** Sovereign Yield Curves & Curve Geometry  
-**Level:** Desk Quant · **Estimated Time:** 18 min · **Interactive Lab:** [Bondy `GC`](https://bondy.aulenor.com/app/)
+> **Module 05:** Sovereign Yield Curves & Curve Geometry · **Level:** Desk Quant · **Est. Reading:** 18 min · **Bondy Lab:** `[GC]`
 
-> Compare parsimonious macroeconomic Nelson-Siegel-Svensson parameterizations against roughness-penalized cubic B-splines for zero-coupon curve extraction, forward-rate stability, and relative-value rich/cheap bond screening.
-
----
+_Compare parsimonious macroeconomic Nelson-Siegel-Svensson parameterizations against roughness-penalized cubic B-splines for zero-coupon curve extraction, forward-rate stability, and relative-value rich/cheap bond screening._
 
 Extracting a continuous discount function P(0, τ) from discrete, coupon-bearing sovereign bonds requires resolving an inherent bias-variance trade-off between pricing accuracy and forward-rate smoothness. Exact interpolation schemes that force zero pricing errors across noisy off-the-run issues inevitably induce severe oscillations in the instantaneous forward curve f(τ) = -∂ln P(0, τ)/∂τ, because numerical differentiation amplifies local liquidity premia, repo specials, and coupon-tax effects. Institutional G10 desks therefore segregate curve construction by mandate: central banks and macro strategists favor low-dimensional parametric forms for horizon forecasting, whereas market-making and relative-value desks deploy penalized splines calibrated directly in clean-price space with inverse-duration weights.
 
@@ -31,16 +28,16 @@ A G10 RV desk fits an NSS zero curve with parameters β₀ = 450.00 bps (4.50%),
 
 **Q:** An institutional desk calibrates a Svensson curve with β₀ = 4.50%, β₁ = -1.00%, β₂ = +2.00%, β₃ = 0.00%, and λ₁ = 2.00 years. Taking e^(-1) = 0.3679, what are the instantaneous short rate r(0) and the fitted 2.00-year zero rate z(2.00)?
 
-- **A.** r(0) = 4.5000% and z(2.00) = 4.1321%
-- **B.** r(0) = 3.5000% and z(2.00) = 4.3963%
-- **C.** r(0) = 3.5000% and z(2.00) = 3.8679%
-- **D.** r(0) = 5.5000% and z(2.00) = 4.3963%
+- A. r(0) = 4.5000% and z(2.00) = 4.1321%
+- B. r(0) = 3.5000% and z(2.00) = 4.3963%
+- C. r(0) = 3.5000% and z(2.00) = 3.8679%
+- D. r(0) = 5.5000% and z(2.00) = 4.3963%
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **B.** r(0) = 3.5000% and z(2.00) = 4.3963%
-
-As τ → 0, the slope loading L₁(τ) → 1 while hump loadings L₂(τ) → 0 and L₃(τ) → 0, yielding r(0) = β₀ + β₁ = 4.50% - 1.00% = 3.5000%. At τ = 2.00 with λ₁ = 2.00 (τ/λ₁ = 1.00 and e^(-1) = 0.3679), L₁(2) = (1 - 0.3679)/1 = 0.6321 and L₂(2) = 0.6321 - 0.3679 = 0.2642. Substituting into z(2.00) gives 4.5000% + (-1.0000%)(0.6321) + (2.0000%)(0.2642) + 0 = 4.5000% - 0.6321% + 0.5284% = 4.3963%.
+**Answer:** B — As τ → 0, the slope loading L₁(τ) → 1 while hump loadings L₂(τ) → 0 and L₃(τ) → 0, yielding r(0) = β₀ + β₁ = 4.50% - 1.00% = 3.5000%. At τ = 2.00 with λ₁ = 2.00 (τ/λ₁ = 1.00 and e^(-1) = 0.3679), L₁(2) = (1 - 0.3679)/1 = 0.6321 and L₂(2) = 0.6321 - 0.3679 = 0.2642. Substituting into z(2.00) gives 4.5000% + (-1.0000%)(0.6321) + (2.0000%)(0.2642) + 0 = 4.5000% - 0.6321% + 0.5284% = 4.3963%.
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

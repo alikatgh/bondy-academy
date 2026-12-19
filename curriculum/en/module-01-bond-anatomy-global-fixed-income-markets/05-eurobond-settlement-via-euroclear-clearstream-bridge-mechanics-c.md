@@ -1,11 +1,8 @@
 # Eurobond Settlement via Euroclear/Clearstream, Bridge Mechanics & Custody Chains
 
-**Module 01:** Bond Anatomy & Global Fixed-Income Markets  
-**Level:** Foundations · **Estimated Time:** 18 min · **Interactive Lab:** [Bondy `YAS`](https://bondy.aulenor.com/app/)
+> **Module 01:** Bond Anatomy & Global Fixed-Income Markets · **Level:** Foundations · **Est. Reading:** 18 min · **Bondy Lab:** `[YAS]`
 
-> Maps international Eurobond custody chains from New Global Notes and Common Safekeepers through ICSD omnibus accounts, nighttime/daytime Electronic Bridge batches, and CSDR fail-penalty calculations.
-
----
+_Maps international Eurobond custody chains from New Global Notes and Common Safekeepers through ICSD omnibus accounts, nighttime/daytime Electronic Bridge batches, and CSDR fail-penalty calculations._
 
 International debt securities—commonly termed Eurobonds—clear and settle primarily through two International Central Securities Depositories (ICSDs): Euroclear Bank in Brussels and Clearstream Banking S.A. in Luxembourg. Unlike domestic government bonds immobilized within a single national CSD via central-bank money, Eurobonds are issued in cross-border bearer or registered global form and settle in commercial-bank money across multi-currency cash accounts maintained directly at the ICSDs. Standard secondary-market settlement follows a T+2 rolling cycle under ICMA rules unless bilaterally negotiated otherwise at execution.
 
@@ -36,16 +33,16 @@ Desk Scenario: A London credit desk buys EUR 25,000,000 nominal of a 3.750% annu
 
 **Q:** A EUR 40,000,000 trade in a German sovereign Bund fails to settle across the Euroclear-Clearstream Electronic Bridge for 3 business days past Intended Settlement Date. Assuming a constant CSD dirty reference price of 101.25% of par and the standard CSDR sovereign debt penalty rate of 0.10 bps per business day, what total CSDR cash penalty is assessed against the failing seller?
 
-- **A.** EUR 1,200.00
-- **B.** EUR 6,075.00
-- **C.** EUR 1,215.00
-- **D.** EUR 405.00
+- A. EUR 1,200.00
+- B. EUR 6,075.00
+- C. EUR 1,215.00
+- D. EUR 405.00
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **C.** EUR 1,215.00
-
-At a CSD reference price of 101.25% on EUR 40,000,000 nominal, the daily reference market value is EUR 40,000,000 × 1.0125 = EUR 40,500,000.00. Under CSDR, sovereign debt carries a daily cash penalty tariff of 0.10 bps = 0.0010% = 0.00001 per business day. That produces EUR 40,500,000.00 × 0.00001 = EUR 405.00 per day, or EUR 405.00 × 3 = EUR 1,215.00 across 3 failed business days (EUR 6,075.00 mistakenly applies the 0.50 bps corporate bond tariff).
+**Answer:** C — At a CSD reference price of 101.25% on EUR 40,000,000 nominal, the daily reference market value is EUR 40,000,000 × 1.0125 = EUR 40,500,000.00. Under CSDR, sovereign debt carries a daily cash penalty tariff of 0.10 bps = 0.0010% = 0.00001 per business day. That produces EUR 40,500,000.00 × 0.00001 = EUR 405.00 per day, or EUR 405.00 × 3 = EUR 1,215.00 across 3 failed business days (EUR 6,075.00 mistakenly applies the 0.50 bps corporate bond tariff).
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

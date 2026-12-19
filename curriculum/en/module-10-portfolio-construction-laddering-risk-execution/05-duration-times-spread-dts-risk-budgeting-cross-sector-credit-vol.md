@@ -1,11 +1,8 @@
 # Duration Times Spread (DTS) Risk Budgeting: Cross-Sector Credit Volatility Scaling & Portfolio Allocation
 
-**Module 10:** Portfolio Construction, Laddering & Risk Execution  
-**Level:** Portfolio · **Estimated Time:** 18 min · **Interactive Lab:** [Bondy `RISK`](https://bondy.aulenor.com/app/)
+> **Module 10:** Portfolio Construction, Laddering & Risk Execution · **Level:** Portfolio · **Est. Reading:** 18 min · **Bondy Lab:** `[RISK]`
 
-> Implements Duration Times Spread (DTS) risk budgeting to normalize credit excess-return volatility across spread regimes, rating tiers, and multi-sector tracking-error optimizations.
-
----
+_Implements Duration Times Spread (DTS) risk budgeting to normalize credit excess-return volatility across spread regimes, rating tiers, and multi-sector tracking-error optimizations._
 
 Traditional credit risk metrics such as notional market-value caps and Spread DV01 (CS01) fail dramatically when comparing risk across rating tiers or shifting macroeconomic spread regimes. Allocating equal Spread DV01 to an AA-rated utility trading at an OAS of 55 bps and a single-B issuer trading at 440 bps assumes both credits exhibit identical absolute basis-point spread volatility. Empirically, as demonstrated by Ben Dor et al. (2007) across decades of corporate credit data, basis-point spread changes scale linearly with the prevailing spread level (σ_{Δs} ≈ σ_rel × s). In other words, relative percentage spread volatility (Δs / s) is vastly more stable across sectors, ratings, and market stress episodes than absolute basis-point volatility.
 
@@ -34,16 +31,16 @@ Step 3 (Exact Portfolio Credit Volatility & Component Risk): σ_P^2 = 180^2 + 10
 
 **Q:** A credit PM trims a $50,000,000 market-value position in an IG BBB bond (Spread Duration = 7.50 years, OAS = 160 bps) and rotates into a BB High-Yield bond (Spread Duration = 4.00 years, OAS = 375 bps), parking residual cash in zero-DTS T-bills while hedging interest-rate duration separately with Treasury futures. Assuming identical relative spread volatility across both credits, what exact market-value allocation to the BB bond keeps total dollar DTS unchanged?
 
-- **A.** $21,333,333
-- **B.** $40,000,000
-- **C.** $50,000,000
-- **D.** $93,750,000
+- A. $21,333,333
+- B. $40,000,000
+- C. $50,000,000
+- D. $93,750,000
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **B.** $40,000,000
-
-The BBB bond has DTS_BBB = 7.50 × 160 bps = 1,200 bps-years (12.00%), generating Dollar DTS = $50,000,000 × 0.1200 = $6,000,000. The BB bond has DTS_BB = 4.00 × 375 bps = 1,500 bps-years (15.00%). Matching Dollar DTS requires V_BB × 0.1500 = $6,000,000 ⇒ V_BB = $6,000,000 ÷ 0.1500 = $40,000,000 (with $10,000,000 held in T-bills). Notably, naive Spread-DV01 matching ($50M × 7.50 ÷ 4.00 = $93,750,000) would increase true credit excess-return volatility by 2.34×!
+**Answer:** B — The BBB bond has DTS_BBB = 7.50 × 160 bps = 1,200 bps-years (12.00%), generating Dollar DTS = $50,000,000 × 0.1200 = $6,000,000. The BB bond has DTS_BB = 4.00 × 375 bps = 1,500 bps-years (15.00%). Matching Dollar DTS requires V_BB × 0.1500 = $6,000,000 ⇒ V_BB = $6,000,000 ÷ 0.1500 = $40,000,000 (with $10,000,000 held in T-bills). Notably, naive Spread-DV01 matching ($50M × 7.50 ÷ 4.00 = $93,750,000) would increase true credit excess-return volatility by 2.34×!
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

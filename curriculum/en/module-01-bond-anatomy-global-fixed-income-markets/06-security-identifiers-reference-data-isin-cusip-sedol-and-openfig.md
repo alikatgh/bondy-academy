@@ -1,11 +1,8 @@
 # Security Identifiers & Reference Data: ISIN, CUSIP, SEDOL, and OpenFIGI Conventions
 
-**Module 01:** Bond Anatomy & Global Fixed-Income Markets  
-**Level:** Foundations · **Estimated Time:** 18 min · **Interactive Lab:** [Bondy `SECF`](https://bondy.aulenor.com/app/)
+> **Module 01:** Bond Anatomy & Global Fixed-Income Markets · **Level:** Foundations · **Est. Reading:** 18 min · **Bondy Lab:** `[SECF]`
 
-> Deconstructs national and international fixed-income symbologies, Luhn Mod-10 check-digit verification for CUSIP and ISIN codes, Reg S versus 144A tranche separation, and OpenFIGI hierarchy mapping.
-
----
+_Deconstructs national and international fixed-income symbologies, Luhn Mod-10 check-digit verification for CUSIP and ISIN codes, Reg S versus 144A tranche separation, and OpenFIGI hierarchy mapping._
 
 Institutional fixed-income execution, clearing, and risk systems depend on deterministic security symbology to link front-office pricing engines with back-office settlement rails. Three legacy national and cross-border standards dominate bond reference data: CUSIP (ANSI X9.6), a 9-character alphanumeric code governing North American securities; SEDOL, a 7-character UK and Irish exchange-level identifier utilizing a weighted Modulo-10 check digit that excludes vowels to prevent accidental words; and ISIN (ISO 6166), a 12-character global wrapper combining a 2-letter ISO 3166-1 alpha-2 country or XS ICSD prefix, a 9-character National Securities Identifying Number (NSIN), and a trailing Luhn check digit.
 
@@ -48,16 +45,16 @@ Desk Scenario: Validate both the 9th CUSIP check digit and the 12th ISIN check d
 
 **Q:** Using the ISO 6166 Luhn Modulo-10 algorithm, what is the valid 12th check digit for the German sovereign Bund carrying the 11-character ISIN base 'DE000110258'?
 
-- **A.** 0 (DE0001102580)
-- **B.** 2 (DE0001102582)
-- **C.** 6 (DE0001102586)
-- **D.** 8 (DE0001102588)
+- A. 0 (DE0001102580)
+- B. 2 (DE0001102582)
+- C. 6 (DE0001102586)
+- D. 8 (DE0001102588)
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **A.** 0 (DE0001102580)
-
-Convert D = 13 and E = 14 to expand 'DE000110258' into the 13-digit string '1 3 1 4 0 0 0 1 1 0 2 5 8'. Moving right-to-left and doubling the rightmost digit first (positions 13, 11, 9, 7, 5, 3, 1 from the left): 8×2=16 (1+6=7), 2×2=4, 1×2=2, 0×2=0, 0×2=0, 1×2=2, 1×2=2 (doubled sum = 17). Summing the remaining undoubled digits (positions 12, 10, 8, 6, 4, 2): 5 + 0 + 1 + 0 + 4 + 3 = 13. Total Luhn sum S = 17 + 13 = 30, yielding check digit (10 − (30 mod 10)) mod 10 = 0, or DE0001102580.
+**Answer:** A — Convert D = 13 and E = 14 to expand 'DE000110258' into the 13-digit string '1 3 1 4 0 0 0 1 1 0 2 5 8'. Moving right-to-left and doubling the rightmost digit first (positions 13, 11, 9, 7, 5, 3, 1 from the left): 8×2=16 (1+6=7), 2×2=4, 1×2=2, 0×2=0, 0×2=0, 1×2=2, 1×2=2 (doubled sum = 17). Summing the remaining undoubled digits (positions 12, 10, 8, 6, 4, 2): 5 + 0 + 1 + 0 + 4 + 3 = 13. Total Luhn sum S = 17 + 13 = 30, yielding check digit (10 − (30 mod 10)) mod 10 = 0, or DE0001102580.
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

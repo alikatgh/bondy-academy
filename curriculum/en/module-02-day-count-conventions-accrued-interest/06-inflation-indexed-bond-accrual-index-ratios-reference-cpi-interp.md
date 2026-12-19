@@ -1,11 +1,8 @@
 # Inflation-Indexed Bond Accrual: Index Ratios, Reference CPI Interpolation & Real vs. Nominal Accrued
 
-**Module 02:** Day-Count Conventions & Accrued Interest  
-**Level:** Desk Quant · **Estimated Time:** 20 min · **Interactive Lab:** [Bondy `YAS`](https://bondy.aulenor.com/app/)
+> **Module 02:** Day-Count Conventions & Accrued Interest · **Level:** Desk Quant · **Est. Reading:** 20 min · **Bondy Lab:** `[YAS]`
 
-> Details the Canadian-model 3-month lag linear CPI interpolation, 5-decimal Reference CPI and Index Ratio rounding rules, nominal invoice scaling, and deflation floor payoffs for TIPS and Euro Linkers.
-
----
+_Details the Canadian-model 3-month lag linear CPI interpolation, 5-decimal Reference CPI and Index Ratio rounding rules, nominal invoice scaling, and deflation floor payoffs for TIPS and Euro Linkers._
 
 Modern sovereign inflation-linked bonds—including US TIPS, French OATi/OAT€i, German Bundei, Italian BTP€i, Japanese JGBi, and post-2005 3-month-lag UK Linkers—follow the Canadian Index Ratio architecture first introduced by Canada's Real Return Bonds. Under this design, the bond carries a fixed real coupon rate and a real clean market price quoted in real percentage-of-par terms, while principal and coupon cash flows scale dynamically by an Index Ratio measuring cumulative consumer price inflation between the issue's base date and the settlement date.
 
@@ -44,16 +41,16 @@ Desk Scenario: Compute the exact USD DVP settlement invoice for $25,000,000 orig
 
 **Q:** A Eurozone inflation-linked sovereign bond (3-month lag Canadian-model convention, 5-decimal rounding) settles on Thursday, 16 April 2026. If unrevised Eurozone HICP ex-tobacco is 125.40 for January 2026 and 126.00 for February 2026, and the bond's Base Reference Index is 120.00000, what are the exact settlement Reference Index and Index Ratio?
 
-- **A.** Ref Index 125.72000; Index Ratio 1.04767
-- **B.** Ref Index 125.69032; Index Ratio 1.04742
-- **C.** Ref Index 125.70000; Index Ratio 1.04750
-- **D.** Ref Index 125.68000; Index Ratio 1.04733
+- A. Ref Index 125.72000; Index Ratio 1.04767
+- B. Ref Index 125.69032; Index Ratio 1.04742
+- C. Ref Index 125.70000; Index Ratio 1.04750
+- D. Ref Index 125.68000; Index Ratio 1.04733
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **C.** Ref Index 125.70000; Index Ratio 1.04750
-
-Under the 3-month lag rule, Ref Index(1 April 2026) = HICP_Jan_2026 = 125.40000 and Ref Index(1 May 2026) = HICP_Feb_2026 = 126.00000. April has D_Apr = 30 calendar days, and for d = 16 April the interpolation numerator is (d − 1) = 15. Thus Ref Index(16 April 2026) = 125.40000 + (15 / 30) × (126.00000 − 125.40000) = 125.40000 + 0.30000 = 125.70000. Dividing by the Base Reference Index of 120.00000 gives Index Ratio = 125.70000 / 120.00000 = 1.04750 (1.04767 uses d/30 instead of (d−1)/30, and 1.04742 uses 31 days instead of 30).
+**Answer:** C — Under the 3-month lag rule, Ref Index(1 April 2026) = HICP_Jan_2026 = 125.40000 and Ref Index(1 May 2026) = HICP_Feb_2026 = 126.00000. April has D_Apr = 30 calendar days, and for d = 16 April the interpolation numerator is (d − 1) = 15. Thus Ref Index(16 April 2026) = 125.40000 + (15 / 30) × (126.00000 − 125.40000) = 125.40000 + 0.30000 = 125.70000. Dividing by the Base Reference Index of 120.00000 gives Index Ratio = 125.70000 / 120.00000 = 1.04750 (1.04767 uses d/30 instead of (d−1)/30, and 1.04742 uses 31 days instead of 30).
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

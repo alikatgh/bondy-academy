@@ -1,42 +1,56 @@
 # Floating-Rate Notes (FRNs) & Tax-Exempt Municipal Bonds
 
-**Module 09:** Specialized & Embedded-Option Fixed Income  
-**Level:** Core Math · **Estimated Time:** 8 min · **Interactive Lab:** [Bondy `SECF`](https://bondy.aulenor.com/app/)
+> **Module 09:** Specialized & Embedded-Option Fixed Income · **Level:** Core Math · **Est. Reading:** 25 min · **Bondy Lab:** `[SECF]`
 
-> Near-zero rate duration on FRNs and Tax-Equivalent Yield (TEY) on US Munis.
+_Near-zero rate duration on FRNs and Tax-Equivalent Yield (TEY) on US Munis._
 
----
+Floating-Rate Notes (FRNs) and US Tax-Exempt Municipal Bonds ('munis') occupy two critical corners of institutional short-duration credit, treasury liquidity, and crossover after-tax portfolio management. FRNs—issued primarily by financial institutions, investment-grade corporates, government-sponsored enterprises, and sovereigns—pay variable periodic coupons that reset against a short-term money-market benchmark plus a fixed contractual Quoted Margin (QM), structurally separating interest-rate duration from credit-spread duration. US municipal bonds—spanning more than $4.1 trillion across over 50,000 state and local issuers—divide broadly into General Obligation (GO) bonds backed by sovereign taxing authority and Revenue bonds secured by dedicated enterprise cash flows such as water utilities, toll roads, airports, or hospital systems, with coupon interest generally exempt from federal income tax under Internal Revenue Code Section 103. On institutional crossover desks managing insurance portfolios, corporate treasuries, and high-net-worth separately managed accounts (SMAs), relative value turns on rigorous comparison between FRN Discount Margins and tax-adjusted municipal yields.
 
-Floating-Rate Notes reset their coupon every quarter (e.g., SOFR + 85 bps). Because coupons reset to market rates, FRN interest-rate duration is tiny (~0.1–0.25 years), though credit spread duration remains close to maturity.
+Settlement conventions and structural mechanics differ sharply across these two markets. Modern USD corporate and bank FRNs predominantly reference daily Compounded SOFR in arrears (incorporating an ARRC-standard 2- or 5-U.S. Government Securities Business Day lookback or observation shift and a 0.00% benchmark floor) on an Actual/360 quarterly schedule, whereas US Treasury 2-year FRNs reset weekly off the 13-week T-bill auction high rate and European floaters reference 3-month EURIBOR, €STR, or Actual/365 Compounded SONIA. Because coupon resets re-anchor the floater to prevailing short rates every period, an FRN's Modified Interest-Rate Duration compresses to roughly the remaining time until the next reset (≤ 0.25 years on quarterly paper), while its Spread Duration spans full remaining maturity. US municipal bonds settle on a 30/360 semi-annual basis in serial maturity blocks, frequently embed 5.00% institutional coupons with 10-year par calls, distinguish public-purpose issues from Private Activity Bonds subject to the Alternative Minimum Tax (AMT), and obey the strict IRS Market Discount De Minimis Rule whenever secondary prices fall below par (or accreted OID issue price) by 0.25 points or more per full year remaining to maturity.
 
-US Municipal bonds pay interest exempt from federal income tax (and often state/local tax for in-state residents). Always evaluate munis on a Tax-Equivalent Yield (TEY) basis and inspect the Muni/Treasury yield ratio.
+Standard trading-desk valuation of an FRN on Bloomberg YAS solves for Discount Margin (DM)—the constant spread in basis points added to an assumed flat reference rate R such that discounted projected cash flows equal dirty market price: P_FRN + AI = ∑_{k=1..N} [(R + QM) × α × 100 + 100 × δ_{k,N}] ÷ [1 + (R + DM) × α]^k, where α denotes the Act/360 period year-fraction. More exact curve-based pricing solves for Zero-Discount Margin (Z-DM) by projecting each forward coupon from the live OIS/SOFR swap curve and discounting along spot zero rates plus Z-DM; whenever DM exceeds QM, the floater trades below par. For tax-exempt munis, pre-tax yield y_muni translates into a taxable benchmark equivalent via Tax-Equivalent Yield: TEY = y_muni ÷ (1 − τ_eff), alongside the Muni-to-Treasury Ratio (y_muni ÷ y_UST). However, that simple TEY formula holds only when no principal discount faces ordinary taxation: if purchase price P drops below the De Minimis Cutoff = Revised Issue Price − 0.25 × ⌊Years to Maturity⌋, the entire market discount (Revised Issue Price − P) is taxed at maturity as ordinary federal income rather than preferential long-term capital gains, sharply eroding true after-tax internal rate of return.
 
-A Muni/UST ratio above 70–75% at the 10Y point historically signals compelling after-tax relative value for high-bracket USD investors.
+The 2022–2023 Federal Reserve tightening cycle—which lifted overnight SOFR by 525 bps from 0.05% in March 2022 to 5.31% by July 2023—created a dramatic divergence between SOFR floaters and low-coupon secondary municipal bonds. Senior investment-grade SOFR FRNs outperformed fixed-rate credit handily across 2022 and 2023, posting +4.5% to +6.0% annualized returns with minimal net asset value drawdown as quarterly resets passed rising overnight rates straight into coupon carry while short-dated spread duration cushioned minor credit-spread widening. Conversely, 2.00% to 3.00% coupon tax-exempt munis issued near par during the 2020–2021 low-rate wave suffered a severe nonlinear air-pocket in spring and autumn 2022 as 10-year AAA MMD yields surged more than 200 bps. The moment a 10-year 3.00% muni crossed below its 97.50 de minimis cutoff, institutional dealer bids gapped lower by an additional 3 to 5 price points (roughly 40 to 65 bps of stated pre-tax YTM) almost instantaneously to compensate buyers for the embedded ordinary-income tax bill at maturity, compounding losses amid record $140+ billion muni mutual-fund outflows.
+
+Seasoned desk analysts guard against three recurring technical traps across FRNs and munis. First, on daily Compounded SOFR in-arrears FRNs, interest-rate duration decays linearly intra-quarter: halfway through a 90-day observation period, half of the upcoming coupon's daily SOFR fixings are already fixed, cutting residual rate sensitivity toward 0.125 years and requiring dynamic adjustment of front-month SOFR futures hedges—whereas premium or discount FRNs still retain minor second-order pull-to-par sensitivity to parallel shifts in R. Second, for munis originally issued at an Original Issue Discount (for example, priced at 98.00 at underwriting), the IRS measures the 0.25-point-per-year de minimis allowance down from the constant-yield accreted Revised Issue Price on settlement date rather than 100.00 par; misapplying 100.00 par misclassifies borderline CUSIPs and triggers unexpected ordinary tax drag. Third, institutional muni managers deliberately pay premium dollar prices of 106 to 112 for 5.00% 'cushion bonds' not merely for defensive call-date duration, but to preserve several hundred basis points of sell-off buffer before secondary prices ever approach the de minimis cliff.
+
+Inside the Bondy FRN Discount Margin & Muni TEY Screener, crossover portfolio managers evaluate both instruments on a unified after-tax, risk-adjusted basis. On the FRN analytics panel, the analyst loads the live SOFR OIS curve to compute flat-rate DM, forward-curve Z-DM, intra-period locked-fixing rate DV01, and spread DV01 across bank, corporate, and Treasury floaters. Switching to the Muni panel, the analyst specifies the mandate's exact tax profile—such as a 40.8% top individual federal plus NIIT rate, state residency treatment, AMT exposure, or a 21.0% C-corporation rate—so Bondy computes each CUSIP's exact IRS Revised Issue Price, flags de minimis breaches or near-cliff proximity, and solves directly for net after-tax cash-flow IRR and True TEY. Sorting candidates by True TEY net of de minimis tax per unit of spread duration prevents seductive high-optical-YTM discount munis from contaminating institutional allocations.
 
 ## Key Institutional Formula
 
 ```text
-Tax-Equivalent Yield (TEY) = Tax-Exempt Muni Yield / (1 − Marginal Tax Rate)
+P_FRN + AI = ∑_{k=1..N} [(R + QM) × α × 100 + 100 × δ_{k,N}] ÷ [1 + (R + DM) × α]^k | TEY = y_muni ÷ (1 − τ_eff) | De Minimis Cutoff = Revised Issue Price − 0.25 × ⌊Years to Maturity⌋
 ```
 
 ## Worked Desk Example
 
-AAA 10Y Muni yielding 3.15% for an investor in the 40.8% combined federal + NIIT bracket: TEY = 3.15% / (1 − 0.408) = 5.32% vs. 4.46% UST (+86 bp after-tax edge!).
+Desk Scenario: On June 15, 2026, a crossover SMA manager (40.8% marginal federal tax rate: 37.0% ordinary + 3.8% NIIT) evaluates a $25,000,000 par 2.00-year allocation maturing June 15, 2028 across three candidates: (A) an A-rated Bank SOFR FRN paying SOFR + 85 bps (QM = 0.85%, quarterly α = 0.25, current flat SOFR R = 3.80%) quoted on a reset date at 99.716; (B) a secondary AA-rated par-issued 2.50% GO Muni quoted at 97.144 (4.000% stated pre-tax YTM); and (C) a par 3.60% AA-rated GO Muni at 100.000. 1. FRN Discount Margin & Spread DV01: At DM = +100.0 bps (1.00%), quarterly coupon = (3.80% + 0.85%) × 0.25 × 100 = 1.1625 and quarterly discount rate = (3.80% + 1.00%) × 0.25 = 1.20%; over N = 8 quarters, annuity factor A = [1 − (1.012)^−8] ÷ 0.012 = 0.09101671 ÷ 0.012 = 7.584726, confirming P = 100 − [(0.0100 − 0.0085) × 0.25 × 100 × 7.584726] = 100 − 0.2844 = 99.716, a 4.800% money-market yield (2.842% after-tax at 40.8%, or 3.792% for a 21% C-corp), ~0.25 yrs rate duration, and 1.902 yrs spread duration ($4,740 spread DV01). 2. Muni De Minimis Cliff Audit: For Candidate B (2 full years remaining, original issue price 100.000), De Minimis Cutoff = 100.000 − (0.25 × 2) = 99.500; because 97.144 < 99.500, the full 2.8558-point market discount faces 40.8% ordinary income tax at maturity, creating a tax deduction of 2.8558 × 0.408 = 1.1652 points ($291,291 cash tax bill on $25,000,000 par) and cutting net redemption proceeds to 98.8348 per 100 par. 3. True After-Tax IRR & True TEY: Discounting Candidate B's four semi-annual 1.2500 tax-exempt coupons plus 98.8348 net maturity principal back to 97.144 yields a True After-Tax YTM of 3.422% (r = 1.711% semi-annual) and True TEY = 3.422% ÷ (1 − 0.408) = 5.780%—97.7 bps below its misleading 6.757% naive TEY (4.000% ÷ 0.592). 4. Desk Takeaway: Despite quoting 40 bps lower stated pre-tax YTM, Candidate C (3.60% par muni at 100.000) avoids de minimis taxation completely to deliver 3.600% after-tax (6.081% True TEY), outperforming the 4.000%-YTM discount muni by 17.8 bps after tax while C-corp treasury accounts (21% bracket) harvest superior 3.792% after-tax carry and ultra-low rate volatility in the SOFR + 85 bps FRN.
+
+## Did You Know?
+
+During the March 2020 COVID-19 liquidity dash-for-cash, dealer balance-sheet constraints and forced mutual-fund redemptions briefly drove the 10-year AAA Muni-to-Treasury yield ratio to a historic extreme above 360%—with tax-exempt AAA benchmarks yielding 2.79% while taxable 10-year US Treasuries yielded 0.76%—handing taxable crossover buyers equity-like windfalls as ratios normalized back below 85%. Meanwhile, when the US Treasury launched its floating-rate note program in January 2014—its first new marketable security class since TIPS in 1997—it anchored weekly resets to the 13-week Treasury bill auction high discount rate converted to an Act/360 money-market yield rather than overnight repo or SOFR.
+
+## Key Takeaways
+
+- FRNs decouple interest-rate duration (≤ time to next reset, decaying intra-period under daily Compounded SOFR in arrears) from credit-spread duration (full maturity), pricing on flat-rate Discount Margin (DM) or forward-curve Zero-Discount Margin (Z-DM).
+- Naive Tax-Equivalent Yield (y_muni ÷ (1 − τ_eff)) breaks down whenever a secondary muni trades below its IRS De Minimis Cutoff (Revised Issue Price − 0.25 × full remaining years), converting the entire principal discount into ordinary taxable income at maturity.
+- For Original Issue Discount (OID) munis, the de minimis boundary is anchored to the IRS constant-yield accreted Revised Issue Price rather than 100.00 par, making 5.00% premium 'cushion' coupons a key institutional defense against nonlinear sell-off cliffs.
+- Crossover allocation requires matching investor tax brackets: high-bracket SMAs (40.8%) typically favor non-discount tax-exempt munis when Muni/UST ratios exceed ~65%, whereas 21%-taxed C-corps frequently capture higher after-tax return in SOFR FRNs or taxable munis.
 
 ## Mastery Check
 
 **Q:** An investor in the 37% marginal tax bracket buys a tax-exempt municipal bond yielding 3.15%. What is its Tax-Equivalent Yield?
 
-- **A.** 3.15%
-- **B.** 4.32%
-- **C.** 5.00%
-- **D.** 6.30%
+- A. 3.15%
+- B. 4.32%
+- C. 5.00%
+- D. 6.30%
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **C.** 5.00%
-
-TEY = 3.15% / (1 − 0.37) = 3.15% / 0.63 = 5.00%.
+**Answer:** C — TEY = 3.15% / (1 − 0.37) = 3.15% / 0.63 = 5.00%.
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

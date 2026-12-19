@@ -1,11 +1,8 @@
 # Recovery Locks, Credit Event Auctions & Distressed Chapter 11 Restructuring Waterfalls
 
-**Module 07:** Credit Default Swaps (CDS), Default Math & TRACE  
-**Level:** Portfolio · **Estimated Time:** 21 min · **Interactive Lab:** [Bondy `RES`](https://bondy.aulenor.com/app/)
+> **Module 07:** Credit Default Swaps (CDS), Default Math & TRACE · **Level:** Portfolio · **Est. Reading:** 21 min · **Bondy Lab:** `[RES]`
 
-> Navigate Chapter 11 §506(a) deficiency claim waterfalls, ISDA two-stage Credit Event Auction mechanics, Cheapest-to-Deliver bond biases, and recovery lock hedging.
-
----
+_Navigate Chapter 11 §506(a) deficiency claim waterfalls, ISDA two-stage Credit Event Auction mechanics, Cheapest-to-Deliver bond biases, and recovery lock hedging._
 
 When an issuer files for Chapter 11 bankruptcy or misses a grace-period coupon payment, the regional ISDA Credit Derivatives Determinations Committee (DC) convenes to rule on whether a Bankruptcy, Failure to Pay, or Restructuring Credit Event has occurred. Because outstanding CDS notional frequently exceeds the physical par amount of deliverable bonds—a condition historically prone to severe short squeezes under physical settlement—ISDA hardwired cash settlement via a two-stage Credit Event Auction administered by Creditex and Markit. Protection buyers receive par minus the auction final price (100% − P_auction), while participants desiring physical bond transfer submit matched Physical Settlement Requests.
 
@@ -31,16 +28,16 @@ A Chapter 11 debtor is valued at a Reorganization TEV of $850,000,000. Administr
 
 **Q:** A bankrupt issuer has a $600,000,000 Total Enterprise Value, $20,000,000 of administrative priority claims, $400,000,000 of First-Lien Debt secured by collateral valued at $310,000,000, and $510,000,000 of Senior Unsecured Notes (with remaining estate value unencumbered and zero leakage to equity). If Cheapest-to-Deliver bond bias causes the ISDA Credit Event Auction to clear exactly 2.00 percentage points below the Senior Unsecured Notes' §506(a) waterfall recovery, what is the CDS cash payout on $25,000,000 protection notional?
 
-- **A.** $14,250,000
-- **B.** $13,750,000
-- **C.** $11,762,500
-- **D.** $10,750,000
+- A. $14,250,000
+- B. $13,750,000
+- C. $11,762,500
+- D. $10,750,000
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **A.** $14,250,000
-
-After $20,000,000 of administrative priority claims, distributable estate value is $580,000,000, comprising $310,000,000 of encumbered collateral and $270,000,000 of unencumbered assets. Under §506(a), the $400,000,000 First-Lien claim takes $310,000,000 of collateral and asserts a $90,000,000 unsecured deficiency claim, creating a total unsecured pool of $90,000,000 + $510,000,000 = $600,000,000. Fundamental unsecured recovery is $270,000,000 / $600,000,000 = 45.00%. Subtracting the 2.00 point CTD auction discount yields P_auction = 43.00%, so CDS payout = $25,000,000 × (1.00 − 0.43) = $14,250,000.
+**Answer:** A — After $20,000,000 of administrative priority claims, distributable estate value is $580,000,000, comprising $310,000,000 of encumbered collateral and $270,000,000 of unencumbered assets. Under §506(a), the $400,000,000 First-Lien claim takes $310,000,000 of collateral and asserts a $90,000,000 unsecured deficiency claim, creating a total unsecured pool of $90,000,000 + $510,000,000 = $600,000,000. Fundamental unsecured recovery is $270,000,000 / $600,000,000 = 45.00%. Subtracting the 2.00 point CTD auction discount yields P_auction = 43.00%, so CDS payout = $25,000,000 × (1.00 − 0.43) = $14,250,000.
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

@@ -1,11 +1,8 @@
 # Yield Solver Numerics: Newton-Raphson vs. Halley's Method Convergence & Distressed/Deep-Discount Edge Cases
 
-**Module 03:** Bond Pricing & Yield Measures (YTM, YTC, YTW)  
-**Level:** Desk Quant · **Estimated Time:** 18 min · **Interactive Lab:** [Bondy `YAS`](https://bondy.aulenor.com/app/)
+> **Module 03:** Bond Pricing & Yield Measures (YTM, YTC, YTW) · **Level:** Desk Quant · **Est. Reading:** 18 min · **Bondy Lab:** `[YAS]`
 
-> Compares quadratic Newton-Raphson and cubic Halley root-finding algorithms for yield-to-maturity extraction, addressing convexity curvature traps and distressed deep-discount divergence.
-
----
+_Compares quadratic Newton-Raphson and cubic Halley root-finding algorithms for yield-to-maturity extraction, addressing convexity curvature traps and distressed deep-discount divergence._
 
 Extracting Yield-to-Maturity (YTM) from a dirty market price P_dirty requires solving the non-linear polynomial equation f(y) = P_model(y) - P_dirty = 0, which lacks a closed-form analytical inverse for bonds with three or more remaining cash flows. Institutional pricing libraries standardize on iterative gradient solvers where the objective residual is driven below a machine tolerance threshold, typically 1e-10 in yield terms (0.000001 bps). Because real-time electronic market-making engines re-solve yields across tens of thousands of CUSIPs per tick, minimizing solver iterations while guaranteeing global convergence across par, high-premium, and defaulted/distressed price regimes is a foundational quantitative engineering requirement.
 
@@ -31,16 +28,16 @@ Consider a distressed 2-year annual-pay corporate bond (m = 1, Par = 100, Coupon
 
 **Q:** A 2-year zero-coupon bond (Par = 100, annual compounding m = 1) trades at P_dirty = 64.00 (exact YTM = 25.00%). Initialized at seed y_0 = 0.00 (0%), what yield y_1 does a single iteration of Halley's Method produce compared to Newton-Raphson?
 
-- **A.** Newton-Raphson gives y_1 = 18.00%; Halley's Method gives y_1 = 24.3243%
-- **B.** Newton-Raphson gives y_1 = 18.00%; Halley's Method gives y_1 = 25.0000%
-- **C.** Newton-Raphson gives y_1 = 22.50%; Halley's Method gives y_1 = 24.8521%
-- **D.** Newton-Raphson gives y_1 = 36.00%; Halley's Method gives y_1 = 24.3243%
+- A. Newton-Raphson gives y_1 = 18.00%; Halley's Method gives y_1 = 24.3243%
+- B. Newton-Raphson gives y_1 = 18.00%; Halley's Method gives y_1 = 25.0000%
+- C. Newton-Raphson gives y_1 = 22.50%; Halley's Method gives y_1 = 24.8521%
+- D. Newton-Raphson gives y_1 = 36.00%; Halley's Method gives y_1 = 24.3243%
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **A.** Newton-Raphson gives y_1 = 18.00%; Halley's Method gives y_1 = 24.3243%
-
-For a 2-year annual-compounding zero-coupon bond, P(y) = 100·(1+y)^(-2). At y_0 = 0: f(0) = 100 - 64 = 36; f'(0) = -200·(1)^(-3) = -200; f''(0) = +600·(1)^(-4) = 600. Newton-Raphson gives y_1 = 0 - 36/(-200) = +0.1800 (18.00%), undershooting by 700 bps due to neglected convexity. Halley's Method gives y_1 = 0 - [2·(36)·(-200)] / [2·(-200)² - (36)·(600)] = -[-14,400] / [80,000 - 21,600] = 14,400 / 58,400 = 18 / 74 = 0.24324324 (24.3243%), reducing first-step error from 700 bps to 67.57 bps.
+**Answer:** A — For a 2-year annual-compounding zero-coupon bond, P(y) = 100·(1+y)^(-2). At y_0 = 0: f(0) = 100 - 64 = 36; f'(0) = -200·(1)^(-3) = -200; f''(0) = +600·(1)^(-4) = 600. Newton-Raphson gives y_1 = 0 - 36/(-200) = +0.1800 (18.00%), undershooting by 700 bps due to neglected convexity. Halley's Method gives y_1 = 0 - [2·(36)·(-200)] / [2·(-200)² - (36)·(600)] = -[-14,400] / [80,000 - 21,600] = 14,400 / 58,400 = 18 / 74 = 0.24324324 (24.3243%), reducing first-step error from 700 bps to 67.57 bps.
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

@@ -1,11 +1,8 @@
 # Agency MBS Prepayment Modeling: SMM, CPR, PSA Benchmarks, Refinancing S-Curves & Negative Convexity Hedging
 
-**Module 09:** Specialized & Embedded-Option Fixed Income  
-**Level:** Desk Quant · **Estimated Time:** 20 min · **Interactive Lab:** [Bondy `SECF`](https://bondy.aulenor.com/app/)
+> **Module 09:** Specialized & Embedded-Option Fixed Income · **Level:** Desk Quant · **Est. Reading:** 20 min · **Bondy Lab:** `[SECF]`
 
-> Quantifies agency pass-through prepayment dynamics across seasoning ramps and refinancing S-curves while constructing dynamic duration and vega hedges against negative convexity.
-
----
+_Quantifies agency pass-through prepayment dynamics across seasoning ramps and refinancing S-curves while constructing dynamic duration and vega hedges against negative convexity._
 
 Agency mortgage-backed securities (FNMA, FHLMC, and GNMA pass-throughs) carry an implicit taxpayer-backed or explicit sovereign credit guarantee, transforming credit analysis entirely into path-dependent prepayment modeling. Because underlying U.S. residential borrowers generally hold a penalty-free American call option to prepay principal at par via refinancing, housing turnover, curtailment, or default buyouts, monthly cashflows fluctuate endogenously with primary mortgage rates. Portfolio managers measure unscheduled principal amortization via the Single Monthly Mortality (SMM) rate—defined strictly on the pool balance remaining after that month's scheduled amortization—and compound it into an annualized Conditional Prepayment Rate (CPR).
 
@@ -35,16 +32,16 @@ Step 4 (Negative Convexity Drag under a −50 bps Rally): With Δy = −0.0050, 
 
 **Q:** An institutional MBS portfolio holds $50,000,000 current balance of a seasoned Agency pass-through with WALA = 35 months paying at 300% PSA. If scheduled principal amortization for the current month is $100,000, what is the exact unscheduled principal prepayment dollar amount?
 
-- **A.** $750,000.00
-- **B.** $818,439.14
-- **C.** $820,079.30
-- **D.** $918,439.14
+- A. $750,000.00
+- B. $818,439.14
+- C. $820,079.30
+- D. $918,439.14
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **B.** $818,439.14
-
-Because WALA = 35 months exceeds the 30-month ramp, 100% PSA equals the 6.00% CPR plateau. At 300% PSA, CPR = 3.00 × 6.00% = 18.00%. Converting to monthly mortality yields SMM = 1 − (1 − 0.18)^(1/12) = 1 − (0.82)^(1/12) = 1 − 0.983598414 = 0.016401586 (1.640159%). Applying SMM strictly to the post-scheduled balance ($50,000,000 − $100,000 = $49,900,000) gives $49,900,000 × 0.016401586 = $818,439.14 ($820,079.30 omits the scheduled principal deduction, and $918,439.14 is total principal).
+**Answer:** B — Because WALA = 35 months exceeds the 30-month ramp, 100% PSA equals the 6.00% CPR plateau. At 300% PSA, CPR = 3.00 × 6.00% = 18.00%. Converting to monthly mortality yields SMM = 1 − (1 − 0.18)^(1/12) = 1 − (0.82)^(1/12) = 1 − 0.983598414 = 0.016401586 (1.640159%). Applying SMM strictly to the post-scheduled balance ($50,000,000 − $100,000 = $49,900,000) gives $49,900,000 × 0.016401586 = $818,439.14 ($820,079.30 omits the scheduled principal deduction, and $918,439.14 is total principal).
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._

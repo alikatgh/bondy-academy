@@ -1,11 +1,8 @@
 # ECB Monetary Plumbing: Deposit Facility Corridor, TLTRO Repayments, €STR & Excess Liquidity Transmission
 
-**Module 08:** Central Banks, Money Markets & Carry / Roll-Down  
-**Level:** Desk Quant · **Estimated Time:** 19 min · **Interactive Lab:** [Bondy `GTMM`](https://bondy.aulenor.com/app/)
+> **Module 08:** Central Banks, Money Markets & Carry / Roll-Down · **Level:** Desk Quant · **Est. Reading:** 19 min · **Bondy Lab:** `[GTMM]`
 
-> Analyze Eurosystem reserve transmission across the narrowed 15 bp MRO–DFR corridor, €STR money-market segmentation, 0% Minimum Reserve Requirements, and post-TLTRO excess liquidity withdrawal.
-
----
+_Analyze Eurosystem reserve transmission across the narrowed 15 bp MRO–DFR corridor, €STR money-market segmentation, 0% Minimum Reserve Requirements, and post-TLTRO excess liquidity withdrawal._
 
 Eurosystem monetary policy operates through three administered policy rates: the Deposit Facility Rate (DFR), the Main Refinancing Operations (MRO) weekly lending rate, and the Marginal Lending Facility (MLF) overnight penalty ceiling. Under the ECB's September 2024 operational framework reform, the Governing Council narrowed the MRO–DFR corridor spread from 50 bps to 15 bps (while keeping the MLF 25 bps above the MRO). This asymmetric narrow corridor was specifically engineered to guide short-term money market rates smoothly as the Eurosystem transitions from abundant QE-era excess reserves toward a demand-driven structural liquidity regime.
 
@@ -31,16 +28,16 @@ Under the ECB's narrowed corridor (DFR = 3.000%, MRO = 3.150%, MLF = 3.400%, r_M
 
 **Q:** Under the post-September 2024 ECB framework (DFR = 3.00%, MRO = 3.15%, MLF = 3.40%, MRR remuneration = 0.00%), Eurosystem Current Account holdings stand at €172.0 billion, Deposit Facility holdings at €2,640.0 billion, and Minimum Reserve Requirements at €165.0 billion. If €85.0 billion of refinancing operations expire unrenewed and €32.0 billion of APP/PEPP holdings redeem without reinvestment while autonomous factors and MRR remain unchanged, what is the resulting Eurosystem Excess Liquidity and the 360-day annualized opportunity cost of 0% MRR remuneration relative to DFR?
 
-- **A.** Excess Liquidity = €2,523.0 billion; MRR opportunity cost = €4.95 billion
-- **B.** Excess Liquidity = €2,530.0 billion; MRR opportunity cost = €4.95 billion
-- **C.** Excess Liquidity = €2,530.0 billion; MRR opportunity cost = €5.16 billion
-- **D.** Excess Liquidity = €2,562.0 billion; MRR opportunity cost = €4.95 billion
+- A. Excess Liquidity = €2,523.0 billion; MRR opportunity cost = €4.95 billion
+- B. Excess Liquidity = €2,530.0 billion; MRR opportunity cost = €4.95 billion
+- C. Excess Liquidity = €2,530.0 billion; MRR opportunity cost = €5.16 billion
+- D. Excess Liquidity = €2,562.0 billion; MRR opportunity cost = €4.95 billion
 
-<details>
-<summary>Show Answer & Explanation</summary>
+<details><summary>Show Answer & Explanation</summary>
 
-**Correct Answer:** **B.** Excess Liquidity = €2,530.0 billion; MRR opportunity cost = €4.95 billion
-
-Starting Excess Liquidity = Current Accounts (€172.0B) + Deposit Facility (€2,640.0B) − MRR (€165.0B) = €2,647.0B (note the €7.0B of excess current account balances above MRR). The combined liquidity drain from €85.0B of expiring refinancing and €32.0B of APP/PEPP bond runoff is €117.0B, reducing Excess Liquidity to €2,647.0B − €117.0B = €2,530.0 billion. Across a 360-day money-market year, remunerating €165.0B of MRR at 0.00% instead of the 3.00% DFR imposes an annualized opportunity cost of €165.0B × 0.0300 = €4.95 billion.
+**Answer:** B — Starting Excess Liquidity = Current Accounts (€172.0B) + Deposit Facility (€2,640.0B) − MRR (€165.0B) = €2,647.0B (note the €7.0B of excess current account balances above MRR). The combined liquidity drain from €85.0B of expiring refinancing and €32.0B of APP/PEPP bond runoff is €117.0B, reducing Excess Liquidity to €2,647.0B − €117.0B = €2,530.0 billion. Across a 360-day money-market year, remunerating €165.0B of MRR at 0.00% instead of the 3.00% DFR imposes an annualized opportunity cost of €165.0B × 0.0300 = €4.95 billion.
 
 </details>
+
+---
+_Educational open-source textbook (CC BY 4.0) · Not investment advice._
